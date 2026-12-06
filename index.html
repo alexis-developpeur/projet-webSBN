@@ -392,39 +392,193 @@
             height: 42px;
             border-radius: var(--radius-sm);
             color: var(--color-sage);
-            font-size: 1.5rem;
+            touch-action: manipulation;
+            transition: background-color 0.2s ease, transform 0.15s ease;
         }
 
-        @media (min-width: 900px) {
-            .mobile-menu-btn {
-                display: none;
-            }
+        .mobile-menu-btn:hover {
+            background-color: var(--color-sage-muted);
+        }
+
+        .mobile-menu-btn:active {
+            transform: scale(0.95);
+        }
+
+        .mobile-menu-btn:focus-visible {
+            outline: 2px solid var(--color-sage);
+            outline-offset: 2px;
+        }
+
+        .hamburger-lines {
+            position: relative;
+            width: 22px;
+            height: 16px;
+            display: block;
+        }
+
+        .hamburger-lines span {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            border-radius: var(--radius-full);
+            background-color: currentColor;
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.2s ease;
+        }
+
+        .hamburger-lines span:nth-child(1) {
+            top: 0;
+        }
+
+        .hamburger-lines span:nth-child(2) {
+            top: 7px;
+        }
+
+        .hamburger-lines span:nth-child(3) {
+            top: 14px;
+        }
+
+        .mobile-menu-btn[aria-expanded="true"] .hamburger-lines span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .mobile-menu-btn[aria-expanded="true"] .hamburger-lines span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0.3);
+        }
+
+        .mobile-menu-btn[aria-expanded="true"] .hamburger-lines span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
         }
 
         .mobile-nav {
-            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            z-index: 45;
+            display: flex;
             flex-direction: column;
             background-color: var(--color-ivory);
             border-bottom: 1px solid var(--color-border);
+            box-shadow: 0 18px 36px -10px rgba(44, 76, 59, 0.16);
             padding: 1rem 1.25rem 1.5rem;
-            gap: 0.5rem;
+            gap: 0.45rem;
+            opacity: 1;
+            translate: 0 0;
+            clip-path: inset(0 0 -48px 0);
+            transition:
+                display 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                translate 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                clip-path 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+            transition-behavior: allow-discrete;
         }
 
-        .mobile-nav.open {
-            display: flex;
+        @starting-style {
+            .mobile-nav {
+                opacity: 0;
+                translate: 0 -10px;
+                clip-path: inset(0 0 100% 0);
+            }
+        }
+
+        .mobile-nav:where([hidden], [data-closing]) {
+            opacity: 0;
+            translate: 0 -10px;
+            clip-path: inset(0 0 100% 0);
+            pointer-events: none;
+        }
+
+        .mobile-nav[hidden] {
+            display: none;
         }
 
         .mobile-nav a {
-            padding: 0.75rem 1rem;
+            padding: 0.8rem 1rem;
             border-radius: var(--radius-sm);
             font-weight: 500;
             color: var(--color-text);
-            transition: background-color 0.2s;
+            opacity: 1;
+            translate: 0 0;
+            transition:
+                background-color 0.2s ease,
+                color 0.2s ease,
+                opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                translate 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @starting-style {
+            .mobile-nav a {
+                opacity: 0;
+                translate: 0 -8px;
+            }
+        }
+
+        .mobile-nav:where([hidden], [data-closing]) a {
+            opacity: 0;
+            translate: 0 -8px;
+            transition-delay: 0s;
+        }
+
+        .mobile-nav a:nth-child(2) {
+            transition-delay: 0s, 0s, 0.04s, 0.04s;
+        }
+
+        .mobile-nav a:nth-child(3) {
+            transition-delay: 0s, 0s, 0.08s, 0.08s;
+        }
+
+        .mobile-nav a:nth-child(4) {
+            transition-delay: 0s, 0s, 0.12s, 0.12s;
         }
 
         .mobile-nav a:hover {
             background-color: var(--color-sage-muted);
             color: var(--color-sage);
+        }
+
+        .mobile-nav a:focus-visible {
+            outline: 2px solid var(--color-sage);
+            outline-offset: 2px;
+        }
+
+        @media (min-width: 900px) {
+
+            .mobile-menu-btn,
+            .mobile-nav {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hamburger-lines span {
+                transition-duration: 0.05s;
+            }
+
+            .mobile-nav,
+            .mobile-nav a {
+                translate: none;
+                clip-path: none;
+                transition-duration: 0.1s;
+                transition-delay: 0s;
+            }
+
+            @starting-style {
+
+                .mobile-nav,
+                .mobile-nav a {
+                    translate: none;
+                    clip-path: none;
+                }
+            }
+
+            .mobile-nav:where([hidden], [data-closing]),
+            .mobile-nav:where([hidden], [data-closing]) a {
+                translate: none;
+                clip-path: none;
+            }
         }
 
         /* =========================================================
@@ -638,6 +792,18 @@
             margin-top: 0.25rem;
         }
 
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
         .hero-visual {
             position: relative;
             max-width: 480px;
@@ -661,6 +827,48 @@
             box-shadow: var(--shadow-soft);
         }
 
+        .carousel-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            overscroll-behavior-x: contain;
+            touch-action: manipulation;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .carousel-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .carousel-track:focus-visible {
+            outline: 2px solid var(--color-sage);
+            outline-offset: -3px;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .carousel-track {
+                scroll-behavior: smooth;
+            }
+        }
+
+        .carousel-slide {
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+            scroll-snap-align: center;
+        }
+
+        .carousel-track> :first-child {
+            order: clamp(0, var(--current) - (var(--children-count, sibling-count()) - 2), 1);
+        }
+
+        .carousel-track> :last-child {
+            order: calc(-1 * clamp(0, 1 - var(--current), 1));
+        }
+
         .hero-image-frame img {
             width: 100%;
             height: 100%;
@@ -672,11 +880,107 @@
             transform: scale(1.03);
         }
 
+        .carousel-controls {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            padding: 0 0.85rem;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .hero-carousel .carousel-controls {
+            top: 43%;
+        }
+
+        .carousel-btn {
+            pointer-events: auto;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(250, 248, 245, 0.9);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(197, 160, 89, 0.5);
+            color: var(--color-sage);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            box-shadow: 0 4px 14px rgba(44, 76, 59, 0.14);
+            touch-action: manipulation;
+            transition: var(--transition-smooth);
+        }
+
+        .carousel-btn:hover {
+            background-color: var(--color-sage);
+            color: var(--color-ivory);
+            border-color: var(--color-sage);
+            transform: scale(1.06);
+        }
+
+        .carousel-btn:focus-visible {
+            outline: 2px solid var(--color-sage);
+            outline-offset: 2px;
+        }
+
+        .carousel-markers {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.35rem;
+            margin-top: 0.95rem;
+        }
+
+        .carousel-markers button {
+            min-width: 28px;
+            height: 28px;
+            padding: 0 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            touch-action: manipulation;
+        }
+
+        .carousel-markers button::before {
+            content: '';
+            display: block;
+            width: 10px;
+            height: 10px;
+            border-radius: var(--radius-full);
+            background-color: rgba(44, 76, 59, 0.35);
+            border: 1px solid rgba(44, 76, 59, 0.45);
+            transition: width 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .carousel-markers button:hover::before {
+            background-color: rgba(44, 76, 59, 0.65);
+        }
+
+        .carousel-markers button[aria-current="true"]::before {
+            width: 26px;
+            background-color: var(--color-sage);
+            border-color: var(--color-gold);
+            box-shadow: 0 2px 8px rgba(44, 76, 59, 0.25);
+        }
+
+        .carousel-markers button:focus-visible {
+            outline: 2px solid var(--color-sage);
+            outline-offset: 2px;
+            border-radius: var(--radius-full);
+        }
+
         .hero-floating-card {
             position: absolute;
             bottom: 1.5rem;
             left: 1.5rem;
             right: 1.5rem;
+            z-index: 2;
             background-color: rgba(250, 248, 245, 0.95);
             backdrop-filter: blur(10px);
             padding: 1rem 1.25rem;
@@ -1205,17 +1509,111 @@
         }
 
         .ritual-image {
-            min-height: 320px;
-            background-color: var(--color-white);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            position: relative;
+            width: 100%;
+            min-width: 0;
+            height: 300px;
+            background-color: var(--color-sage-dark);
+            overflow: hidden;
         }
 
-        .ritual-image img {
+        @media (min-width: 960px) {
+            .ritual-image {
+                min-height: 380px;
+                height: 100%;
+            }
+        }
+
+        .ritual-image .carousel-track {
+            position: absolute;
+            inset: 0;
+        }
+
+        .ritual-image .carousel-slide img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            transition: transform 0.9s ease;
+        }
+
+        .ritual-image:hover .carousel-slide img {
+            transform: scale(1.03);
+        }
+
+        .ritual-scrim {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background: linear-gradient(180deg,
+                    rgba(16, 28, 22, 0.36) 0%,
+                    rgba(16, 28, 22, 0.54) 55%,
+                    rgba(16, 28, 22, 0.72) 100%);
+        }
+
+        .ritual-overlay-brand {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 1.25rem 3rem;
+            text-align: center;
+        }
+
+        .ritual-overlay-text {
+            font-family: var(--font-serif);
+            font-size: clamp(1.9rem, 5.5vw, 3.2rem);
+            font-weight: 600;
+            color: var(--color-white);
+            letter-spacing: 0.03em;
+            line-height: 1.1;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+        }
+
+        .ritual-overlay-text::after {
+            content: '';
+            display: block;
+            width: 56px;
+            height: 2px;
+            margin: 0.65rem auto 0;
+            background-color: var(--color-gold-light);
+            border-radius: var(--radius-full);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+        }
+
+        .ritual-image .carousel-controls {
+            z-index: 4;
+        }
+
+        .ritual-image .carousel-markers {
+            position: absolute;
+            bottom: 0.9rem;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-top: 0;
+            z-index: 4;
+        }
+
+        .ritual-image .carousel-markers button::before {
+            background-color: rgba(255, 255, 255, 0.45);
+            border-color: rgba(255, 255, 255, 0.75);
+        }
+
+        .ritual-image .carousel-markers button:hover::before {
+            background-color: rgba(255, 255, 255, 0.75);
+        }
+
+        .ritual-image .carousel-markers button[aria-current="true"]::before {
+            background-color: var(--color-white);
+            border-color: var(--color-gold-light);
+        }
+
+        .ritual-image .carousel-markers button:focus-visible {
+            outline-color: var(--color-white);
         }
 
         .ritual-content {
@@ -2036,8 +2434,13 @@
     <header class="navbar" id="navbar">
         <div class="container navbar-inner">
             <!-- Bouton Menu Mobile -->
-            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Ouvrir le menu">
-                <i class="ph ph-list"></i>
+            <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Ouvrir le menu"
+                aria-expanded="false" aria-controls="mobile-nav">
+                <span class="hamburger-lines" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
             </button>
 
             <!-- Logo de la Boutique -->
@@ -2070,11 +2473,11 @@
         </div>
 
         <!-- Menu Mobile Déroulant -->
-        <nav class="mobile-nav" id="mobile-nav">
-            <a href="#accueil" onclick="closeMobileNav()">Accueil</a>
-            <a href="#catalogue" onclick="closeMobileNav()">Nos Produits</a>
-            <a href="#rituels" onclick="closeMobileNav()">Conseils &amp; Rituels</a>
-            <a href="#temoignages" onclick="closeMobileNav()">Témoignages</a>
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Navigation mobile" hidden>
+            <a href="#accueil">Accueil</a>
+            <a href="#catalogue">Nos Produits</a>
+            <a href="#rituels">Conseils &amp; Rituels</a>
+            <a href="#temoignages">Témoignages</a>
         </nav>
     </header>
 
@@ -2102,7 +2505,7 @@
 
                 <div class="hero-buttons">
                     <a href="#catalogue" class="btn-primary">
-                        <span>Découvrir nos 13 produits</span>
+                        <span>Découvrir nos 29 produits</span>
                         <i class="ph ph-arrow-right"></i>
                     </a>
                     <a href="https://wa.me/2250545287079?text=Bonjour%20Boutique%20Sant%C3%A9%20et%20Bien%20%C3%8Atre%2C%20je%20souhaite%20un%20conseil%20personnalis%C3%A9%20sur%20vos%20produits."
@@ -2128,22 +2531,57 @@
                 </div>
             </div>
 
-            <!-- Colonne Visuelle mettant en vedette le Gel Douche Éclaircissant -->
+            <!-- Colonne Visuelle : Slider de 3 images vedettes -->
             <div class="hero-visual reveal reveal-right delay-200">
-                <div class="hero-image-frame">
-                    <img src="IMGSANTEBN/imgGel1.jpg"
-                        onerror="this.src='https://placehold.co/800x1000/E8EFEA/2C4C3B?text=Boutique+Sant%C3%A9+%26+Bien+%C3%8Atre'"
-                        alt="Gel Douche Éclaircissant à l'Or et Niacinamide">
+                <div class="hero-image-frame hero-carousel" id="hero-carousel" role="region"
+                    aria-roledescription="carousel" aria-label="Galerie soins douche et bien-être">
+                    <div class="carousel-controls">
+                        <button type="button" class="carousel-btn" data-direction="previous"
+                            aria-label="Image précédente">
+                            <i class="ph ph-caret-left" aria-hidden="true"></i>
+                        </button>
+                        <button type="button" class="carousel-btn" data-direction="next" aria-label="Image suivante">
+                            <i class="ph ph-caret-right" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <div class="carousel-track" tabindex="0" role="group" aria-label="Diapositives">
+                        <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 sur 3"
+                            data-marker-name="Afficher l'image 5">
+                            <img src="IMGSANTEBN/imgGel5.jpeg" width="3511" height="5267" fetchpriority="high"
+                                alt="Gel douche antioxydant doré en flacon pompe">
+                        </div>
+                        <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 sur 3"
+                            data-marker-name="Afficher l'image 6">
+                            <img src="IMGSANTEBN/imgGel6.jpeg" width="3963" height="5944" decoding="async"
+                                alt="Duo gel douche et soin déodorant naturel bergamote et hinoki">
+                        </div>
+                        <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 sur 3"
+                            data-marker-name="Afficher l'image 7">
+                            <img src="IMGSANTEBN/imgGel7.jpeg" width="3011" height="2391" decoding="async"
+                                alt="Flacons de gels douche parfumés et galet effervescent pour le bain">
+                        </div>
+                        <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 sur 3"
+                            data-marker-name="Afficher l'image 4">
+                            <img src="IMGSANTEBN/imgGel4.jpeg" width="3011" height="2391" decoding="async"
+                                alt="Flacons de gels douche parfumés et galet effervescent pour le bain">
+                        </div>
+                    </div>
+
+                    <p class="visually-hidden" role="status" aria-live="polite"></p>
+
                     <div class="hero-floating-card">
                         <div class="floating-card-icon">
                             <i class="ph-fill ph-sparkle"></i>
                         </div>
                         <div>
-                            <div class="floating-card-title">Gel Douche Or &amp; Niacinamide</div>
+                            <div class="floating-card-title">Gel Douche Or &amp; nicotamide</div>
                             <div class="floating-card-sub">Éclat unifié &amp; douceur satinée • 9 000 FCFA</div>
                         </div>
                     </div>
                 </div>
+
+                <nav class="carousel-markers" aria-label="Choisir une image"></nav>
             </div>
         </div>
     </section>
@@ -2225,10 +2663,37 @@
     <section id="rituels" class="rituals-section">
         <div class="container">
             <div class="ritual-banner reveal reveal-scale">
-                <div class="ritual-image">
-                    <img src="IMGSANTEBN/imgBoutique2.jpeg"
-                        onerror="this.src='https://placehold.co/800x650/1E3529/FAF8F5?text=Rituels+Sant%C3%A9+%26+Bien+%C3%8Atre'"
-                        alt="Lotion Corporelle Régénératrice">
+                <div class="ritual-image" id="ritual-carousel" role="region" aria-roledescription="carousel"
+                    aria-label="Galerie de la Boutique Santé">
+                    <div class="carousel-controls">
+
+                    </div>
+
+                    <div class="carousel-track" tabindex="0" role="group" aria-label="Diapositives de la boutique">
+                        <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 sur 3"
+                            data-marker-name="Afficher la boutique 1">
+                            <img src="IMGSANTEBN/imgBoutique1.jpeg" width="715" height="536" loading="lazy"
+                                decoding="async" alt="Rayons de compléments et soins Longrich en boutique">
+                        </div>
+                        <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 sur 3"
+                            data-marker-name="Afficher la boutique 2">
+                            <img src="IMGSANTEBN/imgBoutique2.jpeg" width="720" height="647" loading="lazy"
+                                decoding="async" alt="Étagères de produits cosmétiques et d'hygiène en boutique">
+                        </div>
+                        <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 sur 3"
+                            data-marker-name="Afficher la boutique 3">
+                            <img src="IMGSANTEBN/imgBoutique3.jpeg" width="720" height="727" loading="lazy"
+                                decoding="async" alt="Sélection complète de soins corporels et vitalité en boutique">
+                        </div>
+                    </div>
+
+                    <div class="ritual-scrim" aria-hidden="true"></div>
+                    <div class="ritual-overlay-brand">
+                        <span class="ritual-overlay-text">BS&BN</span>
+                    </div>
+
+                    <p class="visually-hidden" role="status" aria-live="polite"></p>
+                    <nav class="carousel-markers" aria-label="Choisir une image de la boutique"></nav>
                 </div>
                 <div class="ritual-content">
                     <span class="ritual-tag">Diagnostic Beauté &amp; Vitalité Offert</span>
@@ -2511,7 +2976,7 @@
                 id: 4,
                 name: "Café Cordyceps Militaris (Cordyceps Militaris Coffee)",
                 category: "Compléments & Vitalité",
-                price: 7000,
+                price: 6500,
                 badge: "Énergie & Tonus",
                 volume: "Boîte 180 g (10 sticks)",
                 shortDesc: "Café aromatique enrichi au Cordyceps Militaris pour stimuler l'énergie et la vitalité.",
@@ -2589,7 +3054,7 @@
                 id: 10,
                 name: "Capsules Mengqian Fertilité & Équilibre Féminin (60 softgels)",
                 category: "Compléments & Vitalité",
-                price: 26000,
+                price: 25000,
                 badge: "100% Original",
                 volume: "60 capsules molles",
                 shortDesc: "Soutient l'équilibre hormonal féminin, la vitalité reproductive et le bien-être global.",
@@ -2638,9 +3103,222 @@
                 ingredients: "Alcool, eau, diéthyl-3-méthylbenzamide (DEET) à 5 % et huile essentielle de fleurs.",
                 usage: "Vaporiser sur les parties externes et exposées du corps. Éviter les yeux, la bouche et les muqueuses. Ne pas appliquer sur les plaies ou les peaux blessées. Ne pas inhaler le produit. Respecter les précautions figurant sur l'emballage.",
                 image: "IMGSANTEBN/imgATM.jpeg"
+            },
+
+
+            {
+                id: 14,
+                name: "Longrich Vintage Liqueur",
+                category: "Compléments & Vitalité",
+                price: 15000,
+                badge: "Vintage Liquor",
+                volume: "500 ml",
+                shortDesc: "Liqueur Longrich de tradition chinoise, présentée dans un élégant coffret doré.",
+                fullDesc: "La Longrich Vintage Liqueur est une boisson alcoolisée d'inspiration traditionnelle chinoise. Elle est élaborée avec des ingrédients d'origine végétale annoncés comme le carthame, la papaye et le Wu Jia Pi. Sa bouteille dorée et son coffret raffiné lui donnent une présentation élégante.",
+                ingredients: "Carthame, papaye, Wu Jia Pi et base alcoolisée. Vérifier la composition exacte sur l'étiquette.",
+                usage: "Boisson alcoolisée réservée aux adultes. À consommer avec modération. Ne pas conduire après consommation.",
+                image: "IMGSANTEBN/imgVIN15000F.jpeg"
+            },
+
+            {
+                id: 15,
+                name: "Longrich NutriRich Thé Brun",
+                category: "Compléments & Vitalité",
+                price: 7000,
+                badge: "Thé Brun",
+                volume: "15 sachets",
+                shortDesc: "Thé Longrich NutriRich à base d'un mélange pur de 3 herbes pour les lipides et la circulation.",
+                fullDesc: "Le Thé Brun Longrich NutriRich associe un mélange pur de 3 herbes naturelles, sans additifs chimiques. Il contribue à la réduction du cholestérol, des graisses du foie et de la graisse abdominale tenace tout en améliorant la circulation sanguine et en régulant la glycémie.",
+                ingredients: "Mélange pur de 3 herbes (100 % naturel, sans additifs chimiques). Vérifier la liste complète des herbes sur l'emballage.",
+                usage: "À infuser et consommer régulièrement selon les recommandations figurant sur la boîte.",
+                image: "IMGSANTEBN/imgTheO7000F.jpeg"
+
+
+            },
+
+            {
+                id: 16,
+                name: "Longrich Shenxing Sea Buckthorn Berry Oil Softgels",
+                category: "Compléments & Vitalité",
+                price: 33000,
+                badge: "Sea Buckthorn",
+                volume: "500 mg x 120 capsules molles",
+                shortDesc: "Complément alimentaire Longrich à base d'huile de baies d'argousier en capsules molles.",
+                fullDesc: "Longrich Shenxing Sea Buckthorn Berry Oil Softgels est un complément alimentaire formulé à partir d'huile de baies d'argousier (Sea Buckthorn). Conditionné en flacon de 120 capsules molles de 500 mg, il s'intègre dans une routine axée sur la vitalité et le bien-être général.",
+                ingredients: "Huile de baies d'argousier et excipients de capsule molle. Vérifier la composition exacte et les allergènes sur l'étiquette du flacon.",
+                usage: "Complément alimentaire à prendre par voie orale selon les indications figurant sur l'étiquette. Ne pas dépasser la dose journalière recommandée et demander l'avis d'un professionnel de santé en cas de grossesse, d'allaitement ou de traitement médical.",
+                image: "IMGSANTEBN/imgSEA33000F.jpeg"
+            },
+            {
+                id: 17,
+                name: "Longrich Savon au Bambou",
+                category: "Soins du Corps",
+                price: 7000,
+                badge: "Savon au Bambou",
+                volume: "3 x 100 g",
+                shortDesc: "Savon noir purifiant au charbon de bambou naturel pour nettoyer et équilibrer la peau.",
+                fullDesc: "Le Savon au Bambou Longrich est un savon noir formulé à base de carbone de bambou naturel. Il aide à absorber les impuretés et l'excès de sébum, apaise les irritations cutanées et nettoie la peau en profondeur. Adapté aux adultes et aux enfants, il convient particulièrement aux peaux mixtes à grasses.",
+                ingredients: "Carbone de bambou naturel, huile de coco et base lavante. Vérifier la liste complète des ingrédients sur l'emballage.",
+                usage: "Appliquer deux fois par jour sur peau humide, faire mousser puis rincer abondamment à l'eau claire. Convient pour un usage quotidien sur les peaux mixtes et grasses.",
+                image: "IMGSANTEBN/imgSAVON7000F.jpeg"
+            },
+            {
+                id: 18,
+                name: "Longrich Glassy Style Pi Water Cup",
+                category: "Hygiène & Bien-Être",
+                price: 56000,
+                badge: "Pi Water",
+                volume: "400 ml",
+                shortDesc: "Gobelet isotherme filtrant en acier inoxydable sans BPA pour une eau alcaline et purifiée.",
+                fullDesc: "Le Longrich Glassy Style Pi Water Cup est une bouteille filtrante en acier inoxydable de qualité alimentaire, conçue sans BPA. Équipée d'un filtre minéral intégré dans son bouchon, elle aide à purifier, minéraliser et alcaliniser l'eau potable au quotidien tout en conservant sa fraîcheur.",
+                ingredients: "Acier inoxydable de qualité alimentaire (sans BPA) et cartouche filtrante à base de minéraux naturels (tourmaline, pierre maifan, billes céramiques). Vérifier les spécifications sur la boîte.",
+                usage: "Rincer le filtre avant la première utilisation. Remplir d'eau potable, laisser reposer quelques minutes avant de boire. Nettoyer régulièrement selon les instructions du fabricant.",
+                image: "IMGSANTEBN/imgGlassy56000F.jpeg"
+            },
+            {
+                id: 19,
+                name: "Longrich LFOPOWER Capsules",
+                category: "Compléments & Vitalité",
+                price: 25000,
+                badge: "LFOPOWER",
+                volume: "64 g (0,4 g x 160 gélules)",
+                shortDesc: "Complément alimentaire Longrich pour soutenir l'énergie et renforcer l'immunoprotection au quotidien.",
+                fullDesc: "Les gélules Longrich LFOPOWER sont un complément alimentaire conçu pour stimuler l'énergie et soutenir les défenses immunitaires. Conditionné en flacon de 160 gélules de 0,4 g, ce produit accompagne l'organisme au quotidien pour maintenir vitalité et résistance.",
+                ingredients: "Extraits végétaux et actifs nutritionnels dédiés au soutien énergétique et immunitaire. Vérifier la liste complète des ingrédients sur l'étiquette du flacon.",
+                usage: "Complément alimentaire à prendre par voie orale avec un grand verre d'eau selon les recommandations figurant sur l'étiquette. Ne pas dépasser la dose journalière conseillée et consulter un professionnel de santé en cas de grossesse, d'allaitement ou de traitement médical.",
+                image: "IMGSANTEBN/imgLFORD25000F.jpeg"
+            },
+            {
+                id: 20,
+                name: "Longrich White Tea Multi-Effect Toothpaste",
+                category: "Hygiène & Bien-Être",
+                price: 4000,
+                badge: "White Tea",
+                volume: "200 g",
+                shortDesc: "Dentifrice multi-effets au thé blanc pour des gencives saines, une protection complète et une haleine fraîche.",
+                fullDesc: "Le dentifrice Longrich White Tea Multi-Effect est formulé à base d'extrait de thé blanc pour assurer une hygiène bucco-dentaire complète. Sans fluor, il aide à protéger les gencives, renforcer l'émail, prévenir les caries et rafraîchir durablement l'haleine.",
+                ingredients: "Extrait de thé blanc, xylitol, calcium et agents nettoyants doux sans fluor. Vérifier la liste complète des ingrédients sur le tube ou la boîte.",
+                usage: "Se brosser soigneusement les dents pendant 2 à 3 minutes après chaque repas ou au moins deux fois par jour, puis rincer à l'eau claire.",
+                image: "IMGSANTEBN/imgPATE4000F.jpeg"
+            },
+            {
+                id: 21,
+                name: "Longrich White Tea Multi-Effect Toothpaste (Format Voyage)",
+                category: "Hygiène & Bien-Être",
+                price: 2500,
+                badge: "White Tea 100g",
+                volume: "100 g",
+                shortDesc: "Dentifrice multi-effets au thé blanc en format pratique de 100 g pour des gencives saines et une haleine fraîche.",
+                fullDesc: "Le dentifrice Longrich White Tea Multi-Effect en format 100 g est formulé à base d'extrait de thé blanc pour assurer une hygiène bucco-dentaire complète au quotidien ou en déplacement. Sans fluor, il protège les gencives, nettoie en douceur et laisse une sensation de fraîcheur durable.",
+                ingredients: "Extrait de thé blanc, xylitol, calcium et agents nettoyants doux sans fluor. Vérifier la liste complète des ingrédients sur le tube ou la boîte.",
+                usage: "Se brosser soigneusement les dents pendant 2 à 3 minutes après chaque repas ou au moins deux fois par jour, puis rincer à l'eau claire.",
+                image: "IMGSANTEBN/imgPATE2500F.jpeg"
+            },
+            {
+                id: 22,
+                name: "Longrich Natural Essence Bamboo Charcoal Soap",
+                category: "Soins du Corps",
+                price: 7000,
+                badge: "Bamboo Charcoal",
+                volume: "300 g (100 g x 3 pains)",
+                shortDesc: "Coffret de 3 savons noirs au charbon de bambou naturel pour purifier et équilibrer la peau.",
+                fullDesc: "Le Longrich Natural Essence Bamboo Charcoal Soap est un coffret de trois savons noirs enrichis au charbon de bambou naturel. Il absorbe en douceur les impuretés et l'excès de sébum, nettoie les pores en profondeur et aide à maintenir une peau nette, douce et équilibrée au quotidien.",
+                ingredients: "Charbon de bambou naturel, huile de coco et base lavante douce. Vérifier la liste complète des ingrédients sur la boîte.",
+                usage: "Faire mousser sur peau humide matin et soir, masser délicatement le visage et le corps puis rincer abondamment à l'eau claire.",
+                image: "IMGSANTEBN/imgLON7000F.jpeg"
+            },
+            {
+                id: 23,
+                name: "Longrich Superbklean Magnetic Sanitary Napkin (Coffret Complet)",
+                category: "Hygiène & Bien-Être",
+                price: 58000,
+                badge: "Superbklean",
+                volume: "19 paquets (coffret mixte)",
+                shortDesc: "Coffret complet de serviettes hygiéniques et protège-slips Longrich Superbklean avec bande magnétique.",
+                fullDesc: "Le coffret Longrich Superbklean Magnetic Sanitary Napkin regroupe plusieurs formats de serviettes hygiéniques (flux léger, jour, nuit) ainsi que des protège-slips. Conçues avec une bande magnétique, anion et infrarouge lointain, elles offrent une protection ultra-absorbante, respirante et douce pour assurer confort et fraîcheur au quotidien.",
+                ingredients: "Surface en coton doux, bande magnétique à ions négatifs (anions) et infrarouge lointain, polymère super-absorbant et film respirant. Vérifier la composition exacte sur l'emballage.",
+                usage: "Usage externe uniquement. Retirer le film protecteur et fixer la serviette au fond du sous-vêtement. Changer régulièrement toutes les 3 à 4 heures pour maintenir une hygiène optimale.",
+                image: "IMGSANTEBN/imgProduit60000FCFA (2).jpeg"
+            },
+
+            {
+                id: 24,
+                name: "Longrich Cordyceps Militaris Capsule",
+                category: "Compléments & Vitalité",
+                price: 77000,
+                badge: "Cordyceps Militaris",
+                volume: "60 gélules",
+                shortDesc: "Complément alimentaire Longrich à base de Cordyceps Militaris pour stimuler l'énergie et soutenir le système immunitaire.",
+                fullDesc: "Les gélules Longrich Cordyceps Militaris sont un complément alimentaire formulé pour renforcer le système immunitaire, soutenir la vitalité physique et améliorer la résistance générale de l'organisme. Conditionné en flacon de 60 gélules, il accompagne le bien-être et le dynamisme au quotidien.",
+                ingredients: "Extrait/poudre de Cordyceps militaris et enveloppe de la gélule. Vérifier la composition exacte et les allergènes sur l'emballage.",
+                usage: "Complément alimentaire à prendre par voie orale avec un grand verre d'eau selon les indications figurant sur la boîte. Ne pas dépasser la dose journalière recommandée et consulter un professionnel de santé en cas de grossesse, d'allaitement ou de traitement médical.",
+                image: "IMGSANTEBN/imgCORDY77000F.png"
+            },
+            {
+                id: 25,
+                name: "Longrich NutriRich Thé Rose",
+                category: "Compléments & Vitalité",
+                price: 7000,
+                badge: "Thé Rose",
+                volume: "15 sachets",
+                shortDesc: "Thé Longrich NutriRich à base d'un mélange pur de 5 herbes pour l'énergie, la silhouette et le bien-être.",
+                fullDesc: "Le Thé Rose Longrich NutriRich est formulé à partir d'un mélange pur de 5 herbes, sans additifs chimiques. Il accompagne le bien-être quotidien en favorisant la perte de poids, la tonification du corps et l'amélioration des performances physiques, tout en soutenant la santé du cerveau et du cœur.",
+                ingredients: "Mélange pur de 5 herbes (100 % naturel, sans additifs chimiques). Vérifier la liste complète des herbes sur l'emballage.",
+                usage: "À infuser et consommer dans le cadre d'une hygiène de vie équilibrée selon les indications figurant sur la boîte.",
+                image: "IMGSANTEBN/imgTheR7000F.jpeg"
+            },
+            {
+                id: 26,
+                name: "Longrich NutriRich Thé Vert",
+                category: "Compléments & Vitalité",
+                price: 7000,
+                badge: "Thé Vert",
+                volume: "15 sachets",
+                shortDesc: "Thé Longrich NutriRich à base d'un mélange pur de 5 herbes pour la détoxification, la digestion et l'immunité.",
+                fullDesc: "Le Thé Vert Longrich NutriRich réunit un mélange pur de 5 herbes naturelles, sans additifs chimiques. Il favorise la détoxification de l'organisme et du foie, facilite la digestion et le transit, soutient le système immunitaire et contribue au bien-être général.",
+                ingredients: "Mélange pur de 5 herbes (100 % naturel, sans additifs chimiques). Vérifier la liste complète des herbes sur l'emballage.",
+                usage: "À infuser et consommer au quotidien selon les indications figurant sur la boîte.",
+                image: "IMGSANTEBN/imgTheV7000F.jpeg"
+            },
+            {
+                id: 27,
+                name: "Longrich Prebiotic Soy Bean Powder",
+                category: "Compléments & Vitalité",
+                price: 12000,
+                badge: "Prebiotic Soy",
+                volume: "10 sticks",
+                shortDesc: "Boisson nutritionnelle en poudre à base de soja sans OGM et de prébiotiques pour la digestion et la vitalité.",
+                fullDesc: "Le Longrich Prebiotic Soy Bean Powder est une préparation nutritionnelle instantanée élaborée à partir de graines de soja garanties sans OGM (GMO Free) et enrichie en prébiotiques. Conditionnée en boîte de 10 sticks pratiques, elle favorise l'équilibre de la flore intestinale, facilite la digestion et apporte un soutien énergétique sain au quotidien.",
+                ingredients: "Poudre de soja sans OGM (GMO Free), fibres prébiotiques et nutriments essentiels. Vérifier la liste complète des ingrédients et les allergènes (soja) sur l'emballage.",
+                usage: "Verser le contenu d'un stick dans une tasse d'eau tiède ou chaude, bien mélanger et consommer au petit-déjeuner ou en collation selon les indications figurant sur la boîte.",
+                image: "IMGSANTEBN/imgPREB12000F.jpeg"
+            },
+            {
+                id: 28,
+                name: "Longrich Brightening Hand Cream (Crème de Main Réparatrice)",
+                category: "Soins du Corps",
+                price: 4000,
+                badge: "Hand Cream",
+                volume: "100 g",
+                shortDesc: "Crème de main réparatrice enrichie en vitamines A, C et E pour hydrater, apaiser et adoucir la peau.",
+                fullDesc: "La Crème de Main Réparatrice Longrich (Brightening Hand Cream) est spécialement formulée pour apaiser les irritations cutanées et protéger la peau des agressions quotidiennes. Riche en vitamines A, C et E ainsi qu'en protéines essentielles, elle nourrit intensément, hydrate et laisse les mains douces, lisses et délicatement parfumées.",
+                ingredients: "Vitamines A, C et E, protéines essentielles et agents hydratants. Vérifier la liste complète des ingrédients sur le tube.",
+                usage: "Appliquer une noisette de crème sur des mains propres et sèches, puis masser délicatement jusqu'à absorption complète. Renouveler l'application aussi souvent que nécessaire.",
+                image: "IMGSANTEBN/imgCRE4000F.jpeg"
+            },
+            {
+                id: 29,
+                name: "Longrich Antiperspirant Dew",
+                category: "Hygiène & Bien-Être",
+                price: 4000,
+                badge: "Antiperspirant",
+                volume: "50 ml",
+                shortDesc: "Déodorant bille anti-transpirant Longrich qui élimine les odeurs et procure une sensation de fraîcheur durable.",
+                fullDesc: "Le déodorant bille Longrich Antiperspirant Dew (50 ml) est conçu pour réguler la transpiration, neutraliser efficacement les mauvaises odeurs et maintenir une fraîcheur agréable tout au long de la journée. Sa formule douce respecte la peau et ne laisse pas de traces sur les vêtements.",
+                ingredients: "Agents anti-transpirants doux, extraits apaisants et parfum frais. Vérifier la liste complète des ingrédients sur le flacon.",
+                usage: "Appliquer quotidiennement sur des aisselles propres et sèches à l'aide de la bille. Laisser sécher quelques instants avant de s'habiller.",
+                image: "IMGSANTEBN/imgANTI4000F.jpeg"
             }
-
-
 
 
         ];
@@ -2665,15 +3343,19 @@
 
         // Initialisation au chargement du DOM
         document.addEventListener("DOMContentLoaded", () => {
+            initMobileNav();
             renderCategories();
             renderProducts();
             updateCartUI();
             initScrollReveal();
             initNavbarScroll();
-
-            // Menu mobile
-            document.getElementById("mobile-menu-btn").addEventListener("click", () => {
-                document.getElementById("mobile-nav").classList.toggle("open");
+            initCarousel("#hero-carousel", {
+                markersNav: document.querySelector(".hero-visual .carousel-markers"),
+                pauseRoot: document.querySelector(".hero-visual"),
+                autoPlayMs: 4500
+            });
+            initCarousel("#ritual-carousel", {
+                autoPlayMs: 5200
             });
 
             // Recherche en direct
@@ -2689,8 +3371,397 @@
             });
         });
 
-        function closeMobileNav() {
-            document.getElementById("mobile-nav").classList.remove("open");
+        let supportsDisplayTransition;
+        function canTransitionDisplay() {
+            if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+            if (!window.CSS?.supports?.("transition-behavior", "allow-discrete") || !document.body) {
+                supportsDisplayTransition = false;
+                return false;
+            }
+            const probe = document.createElement("div");
+            probe.style.cssText = "transition: display 1s allow-discrete !important; display: block;";
+            document.body.appendChild(probe);
+            getComputedStyle(probe).display;
+            probe.style.display = "none";
+            supportsDisplayTransition = getComputedStyle(probe).display === "block";
+            probe.remove();
+            return supportsDisplayTransition;
+        }
+
+        let closeMobileNav = () => { };
+
+        function initMobileNav() {
+            const navbar = document.getElementById("navbar");
+            const menuBtn = document.getElementById("mobile-menu-btn");
+            const mobileNav = document.getElementById("mobile-nav");
+            if (!menuBtn || !mobileNav) return;
+
+            let isMenuOpen = false;
+            let closeRequestId = 0;
+
+            function openMenu() {
+                closeRequestId++;
+                isMenuOpen = true;
+                mobileNav.removeAttribute("data-closing");
+                mobileNav.hidden = false;
+                menuBtn.setAttribute("aria-expanded", "true");
+                menuBtn.setAttribute("aria-label", "Fermer le menu");
+            }
+
+            async function closeMenu({ restoreFocus = false, instant = false } = {}) {
+                if (!isMenuOpen && mobileNav.hidden) return;
+                const reqId = ++closeRequestId;
+                isMenuOpen = false;
+                menuBtn.setAttribute("aria-expanded", "false");
+                menuBtn.setAttribute("aria-label", "Ouvrir le menu");
+                if (restoreFocus) {
+                    menuBtn.focus();
+                }
+
+                if (instant) {
+                    mobileNav.removeAttribute("data-closing");
+                    mobileNav.hidden = true;
+                    return;
+                }
+
+                if (canTransitionDisplay()) {
+                    mobileNav.hidden = true;
+                    return;
+                }
+
+                mobileNav.setAttribute("data-closing", "");
+                const animations = mobileNav.getAnimations();
+                if (animations.length > 0) {
+                    await Promise.race([
+                        Promise.allSettled(animations.map((a) => a.finished)),
+                        new Promise((resolve) => setTimeout(resolve, 600))
+                    ]);
+                }
+
+                if (reqId === closeRequestId && mobileNav.hasAttribute("data-closing")) {
+                    mobileNav.removeAttribute("data-closing");
+                    mobileNav.hidden = true;
+                }
+            }
+
+            closeMobileNav = (opts) => {
+                closeMenu(opts);
+            };
+
+            menuBtn.addEventListener("click", () => {
+                if (isMenuOpen) {
+                    closeMenu();
+                } else {
+                    openMenu();
+                }
+            });
+
+            mobileNav.querySelectorAll("a").forEach((link) => {
+                link.addEventListener("click", () => closeMenu());
+            });
+
+            document.addEventListener("click", (e) => {
+                if (isMenuOpen && navbar && !navbar.contains(e.target)) {
+                    closeMenu();
+                }
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && isMenuOpen) {
+                    closeMenu({ restoreFocus: true });
+                }
+            });
+
+            const desktopMedia = window.matchMedia("(min-width: 900px)");
+            desktopMedia.addEventListener("change", (e) => {
+                if (e.matches && isMenuOpen) {
+                    closeMenu({ instant: true });
+                }
+            });
+        }
+
+        // Carrousel accessible générique (scroll-snap natif + boucle continue + auto-défilement)
+        function initCarousel(selector, { markersNav: customMarkersNav = null, pauseRoot: customPauseRoot = null, autoPlayMs = 4500 } = {}) {
+            const carousel = document.querySelector(selector);
+            if (!carousel) return;
+
+            const pauseRoot = customPauseRoot || carousel;
+            const track = carousel.querySelector(".carousel-track");
+            if (!track) return;
+
+            const slides = Array.from(track.querySelectorAll(".carousel-slide"));
+            const prevBtn = carousel.querySelector('[data-direction="previous"]');
+            const nextBtn = carousel.querySelector('[data-direction="next"]');
+            const markersNav = customMarkersNav || carousel.querySelector(".carousel-markers");
+            const statusEl = carousel.querySelector('[role="status"]');
+
+            if (slides.length < 2) return;
+
+            if (!CSS.supports("order: sibling-count()")) {
+                track.style.setProperty("--children-count", String(slides.length));
+            }
+
+            const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+            const prefersReducedMotion = () => motionQuery.matches;
+
+            // Création des boutons indicateurs à partir des attributs data-marker-name
+            const markers = markersNav ? slides.map((slide, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.setAttribute("aria-label", slide.dataset.markerName || `Afficher l'image ${idx + 1}`);
+                btn.addEventListener("click", () => goToIndex(idx));
+                markersNav.appendChild(btn);
+                return btn;
+            }) : [];
+
+            let lastSettledIndex = 0;
+            let activeMarkerIndex = -1;
+            let pendingTargetIndex = null;
+            let scrollRequestOrigin = null;
+            let userInitiated = false;
+            let scrollRafId = 0;
+            let settleFallbackTimer = 0;
+            let autoSlideTimer = 0;
+            let isPaused = false;
+            let isInView = true;
+
+            function updateActiveMarker(index) {
+                if (index === activeMarkerIndex) return;
+                activeMarkerIndex = index;
+                markers.forEach((btn, idx) => {
+                    if (idx === index) {
+                        btn.setAttribute("aria-current", "true");
+                    } else {
+                        btn.removeAttribute("aria-current");
+                    }
+                });
+            }
+
+            function getNearestSlideIndex() {
+                let nearestIndex = 0;
+                let smallestDist = Infinity;
+                const currentLeft = track.scrollLeft;
+                slides.forEach((slide, idx) => {
+                    const dist = Math.abs(slide.offsetLeft - currentLeft);
+                    if (dist < smallestDist) {
+                        smallestDist = dist;
+                        nearestIndex = idx;
+                    }
+                });
+                return nearestIndex;
+            }
+
+            function setParking(currentIndex, { skipOverflowLock = false } = {}) {
+                const nextValue = currentIndex === null ? "" : String(currentIndex);
+                if (track.style.getPropertyValue("--current") === nextValue) return;
+
+                const anchorSlide = slides[currentIndex !== null ? currentIndex : getNearestSlideIndex()];
+                const beforeOffset = anchorSlide.offsetLeft - track.scrollLeft;
+
+                track.style.scrollSnapType = "none";
+                track.style.scrollBehavior = "auto";
+                if (!skipOverflowLock) {
+                    track.style.overflowX = "hidden";
+                }
+
+                if (currentIndex === null) {
+                    track.style.removeProperty("--current");
+                } else {
+                    track.style.setProperty("--current", nextValue);
+                }
+
+                track.scrollLeft = anchorSlide.offsetLeft - beforeOffset;
+                track.style.removeProperty("scroll-behavior");
+                track.style.removeProperty("scroll-snap-type");
+
+                if (!skipOverflowLock) {
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            track.style.removeProperty("overflow-x");
+                        });
+                    });
+                }
+            }
+
+            function scrollTrackTo(slideIndex) {
+                const targetLeft = slides[slideIndex].offsetLeft;
+                scrollRequestOrigin = track.scrollLeft;
+
+                if (prefersReducedMotion() || Math.abs(targetLeft - track.scrollLeft) < 1) {
+                    track.scrollTo({ left: targetLeft, behavior: "auto" });
+                    requestAnimationFrame(handleSettle);
+                } else {
+                    track.scrollTo({ left: targetLeft, behavior: "smooth" });
+                }
+            }
+
+            function goToStep(direction, { fromUser = true } = {}) {
+                if (fromUser) {
+                    userInitiated = true;
+                    restartAutoSlide();
+                }
+
+                const baseIndex = pendingTargetIndex !== null ? pendingTargetIndex : lastSettledIndex;
+                const nextIndex = (baseIndex + direction + slides.length) % slides.length;
+                pendingTargetIndex = nextIndex;
+                updateActiveMarker(nextIndex);
+
+                const baseLeft = slides[baseIndex].offsetLeft;
+                const targetLeft = slides[nextIndex].offsetLeft;
+                if ((direction > 0 && targetLeft <= baseLeft) || (direction < 0 && targetLeft >= baseLeft)) {
+                    setParking(baseIndex, { skipOverflowLock: true });
+                }
+
+                scrollTrackTo(nextIndex);
+            }
+
+            function goToIndex(targetIndex) {
+                if (targetIndex === lastSettledIndex && pendingTargetIndex === null) {
+                    restartAutoSlide();
+                    return;
+                }
+
+                userInitiated = true;
+                restartAutoSlide();
+                pendingTargetIndex = targetIndex;
+                updateActiveMarker(targetIndex);
+
+                // Repositionne les diapositives dans l'ordre DOM avant de défiler directement vers un marqueur
+                setParking(null, { skipOverflowLock: true });
+                scrollTrackTo(targetIndex);
+            }
+
+            function handleSettle() {
+                if (pendingTargetIndex !== null && scrollRequestOrigin !== null) {
+                    const targetLeft = slides[pendingTargetIndex].offsetLeft;
+                    if (Math.abs(track.scrollLeft - scrollRequestOrigin) < 1 && Math.abs(targetLeft - scrollRequestOrigin) > 1) {
+                        return;
+                    }
+                }
+
+                const settledIndex = getNearestSlideIndex();
+                pendingTargetIndex = null;
+                scrollRequestOrigin = null;
+
+                updateActiveMarker(settledIndex);
+                setParking(settledIndex);
+
+                if (settledIndex !== lastSettledIndex) {
+                    lastSettledIndex = settledIndex;
+                    if (userInitiated && statusEl) {
+                        statusEl.textContent = `Image ${settledIndex + 1} sur ${slides.length}`;
+                    }
+                }
+                userInitiated = false;
+            }
+
+            prevBtn?.addEventListener("click", () => goToStep(-1, { fromUser: true }));
+            nextBtn?.addEventListener("click", () => goToStep(1, { fromUser: true }));
+
+            const markUserScroll = () => {
+                if (pendingTargetIndex === null) {
+                    userInitiated = true;
+                    restartAutoSlide();
+                }
+            };
+            track.addEventListener("pointerdown", markUserScroll, { passive: true });
+            track.addEventListener("wheel", markUserScroll, { passive: true });
+            track.addEventListener("keydown", (e) => {
+                if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+                    markUserScroll();
+                }
+            });
+
+            const supportsScrollEnd = "onscrollend" in window;
+            if (supportsScrollEnd) {
+                track.addEventListener("scrollend", handleSettle);
+            }
+
+            track.addEventListener("scroll", () => {
+                if (!scrollRafId) {
+                    scrollRafId = requestAnimationFrame(() => {
+                        scrollRafId = 0;
+                        if (pendingTargetIndex === null) {
+                            updateActiveMarker(getNearestSlideIndex());
+                        }
+                    });
+                }
+                if (!supportsScrollEnd) {
+                    clearTimeout(settleFallbackTimer);
+                    settleFallbackTimer = setTimeout(handleSettle, 120);
+                }
+            }, { passive: true });
+
+            // Réalignement propre si la largeur du conteneur change
+            if ("ResizeObserver" in window) {
+                const resizeObserver = new ResizeObserver(() => {
+                    if (pendingTargetIndex === null) {
+                        track.style.scrollBehavior = "auto";
+                        track.scrollLeft = slides[lastSettledIndex].offsetLeft;
+                        track.style.removeProperty("scroll-behavior");
+                    }
+                });
+                resizeObserver.observe(track);
+            }
+
+            // Défilement automatique discret, suspendu au survol, focus ou préférence reduced-motion
+            function scheduleAutoSlide() {
+                clearInterval(autoSlideTimer);
+                if (prefersReducedMotion() || isPaused || !isInView || document.hidden) return;
+                autoSlideTimer = setInterval(() => {
+                    if (!isPaused && isInView && !document.hidden && pendingTargetIndex === null) {
+                        goToStep(1, { fromUser: false });
+                    }
+                }, autoPlayMs);
+            }
+
+            function restartAutoSlide() {
+                scheduleAutoSlide();
+            }
+
+            pauseRoot.addEventListener("mouseenter", () => {
+                isPaused = true;
+                clearInterval(autoSlideTimer);
+            });
+            pauseRoot.addEventListener("mouseleave", () => {
+                isPaused = false;
+                scheduleAutoSlide();
+            });
+            pauseRoot.addEventListener("focusin", () => {
+                isPaused = true;
+                clearInterval(autoSlideTimer);
+            });
+            pauseRoot.addEventListener("focusout", (e) => {
+                if (!pauseRoot.contains(e.relatedTarget)) {
+                    isPaused = false;
+                    scheduleAutoSlide();
+                }
+            });
+            document.addEventListener("visibilitychange", () => {
+                if (document.hidden) {
+                    clearInterval(autoSlideTimer);
+                } else {
+                    scheduleAutoSlide();
+                }
+            });
+            motionQuery.addEventListener("change", scheduleAutoSlide);
+
+            if ("IntersectionObserver" in window) {
+                const visObserver = new IntersectionObserver((entries) => {
+                    isInView = entries[0].isIntersecting;
+                    if (isInView) {
+                        scheduleAutoSlide();
+                    } else {
+                        clearInterval(autoSlideTimer);
+                    }
+                }, { threshold: 0.25 });
+                visObserver.observe(carousel);
+            }
+
+            // État initial silencieux
+            setParking(0);
+            updateActiveMarker(0);
+            scheduleAutoSlide();
         }
 
         // Effet d'ombre sur la barre de navigation au défilement
