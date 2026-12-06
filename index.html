@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Boutique Santé et Bien Être — Soins Cosmétiques & Vitalité Longrich</title>
+    <link rel="icon" type="image/jpeg" href="IMGSANTEBN/imglogo.jpeg">
 
     <!-- Polices Google Fonts : Cormorant Garamond & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -232,17 +233,35 @@
         }
 
         .brand-icon {
-            width: 44px;
-            height: 44px;
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
             border-radius: 50%;
-            background-color: var(--color-sage);
-            color: var(--color-gold);
+            background-color: var(--color-sage-dark);
+            border: 2px solid rgba(197, 160, 89, 0.65);
+            overflow: hidden;
+            isolation: isolate;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.35rem;
             box-shadow: 0 4px 12px rgba(44, 76, 59, 0.18);
             transition: transform 0.3s ease;
+        }
+
+        @media (min-width: 768px) {
+            .brand-icon {
+                width: 56px;
+                height: 56px;
+            }
+        }
+
+        .brand-icon img,
+        .footer-brand-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 43%;
+            transform: scale(1.32);
         }
 
         .brand-logo:hover .brand-icon {
@@ -1375,15 +1394,17 @@
         }
 
         .footer-brand-icon {
-            width: 38px;
-            height: 38px;
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
             border-radius: 50%;
-            background-color: var(--color-sage);
-            color: var(--color-gold);
+            background-color: var(--color-sage-dark);
+            border: 2px solid rgba(197, 160, 89, 0.55);
+            overflow: hidden;
+            isolation: isolate;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.15rem;
         }
 
         .footer-brand-name {
@@ -2022,7 +2043,7 @@
             <!-- Logo de la Boutique -->
             <a href="#accueil" class="brand-logo">
                 <div class="brand-icon">
-                    <i class="ph-fill ph-plant"></i>
+                    <img src="IMGSANTEBN/imglogo.jpeg" alt="" width="853" height="1280">
                 </div>
                 <div class="brand-text">
                     <span class="brand-title">Boutique Santé</span>
@@ -2312,7 +2333,7 @@
                 <div>
                     <div class="footer-brand">
                         <div class="footer-brand-icon">
-                            <i class="ph-fill ph-plant"></i>
+                            <img src="IMGSANTEBN/imglogo.jpeg" alt="" width="853" height="1280">
                         </div>
                         <span class="footer-brand-name">Boutique Santé et Bien Être</span>
                     </div>
@@ -2336,7 +2357,7 @@
                     <h4 class="footer-heading">Commandes &amp; Contact</h4>
                     <div class="footer-contact-item">
                         <i class="ph-fill ph-map-pin" style="color: var(--color-gold);"></i>
-                        <span>Abidja, Lieu : Angré Star 9b non loin de la gendarmerie d'angré.</span>
+                        <span>Abidjan, Lieu : Angré Star 9b non loin de la gendarmerie d'angré.</span>
                     </div>
                     <div class="footer-contact-item">
                         <i class="ph-fill ph-whatsapp-logo"
