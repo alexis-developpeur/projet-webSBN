@@ -1103,83 +1103,136 @@
             transform: translateY(-1px);
         }
 
-        /* =========================================================
-           7. MODALE APERÇU GALERIE / LIGHTBOX
-           ========================================================= */
-        .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background-color: rgba(24, 38, 30, 0.65);
-            backdrop-filter: blur(6px);
-            z-index: 60;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-        }
+       /* =========================================================
+   7. MODALE APERÇU GALERIE / LIGHTBOX (CORRECTION MOBILE)
+   ========================================================= */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(24, 38, 30, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 60;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem;
+    overflow-y: auto;
+}
 
-        .modal-backdrop.open {
-            display: flex;
-        }
+.modal-backdrop.open {
+    display: flex;
+}
 
-        .modal-box {
-            background-color: var(--color-ivory);
-            border-radius: var(--radius-xl);
-            max-width: 860px;
-            width: 100%;
-            overflow: hidden;
-            border: 1px solid rgba(197, 160, 89, 0.45);
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
-            position: relative;
-        }
+.modal-box {
+    background-color: var(--color-ivory);
+    border-radius: var(--radius-lg);
+    max-width: 860px;
+    width: 100%;
+    max-height: calc(100dvh - 1.5rem);
+    overflow-y: auto;
+    border: 1px solid rgba(197, 160, 89, 0.45);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    position: relative;
+    margin: auto;
+}
 
-        .modal-close {
-            position: absolute;
-            top: 1rem;
-            right: 1rem;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background-color: var(--color-white);
-            color: var(--color-sage);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            box-shadow: var(--shadow-card);
-            z-index: 5;
-        }
+@media (min-width: 768px) {
+    .modal-backdrop {
+        padding: 1.5rem;
+    }
 
-        .modal-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-        }
+    .modal-box {
+        border-radius: var(--radius-xl);
+        max-height: calc(100dvh - 3rem);
+    }
+}
 
-        @media (min-width: 768px) {
-            .modal-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
+.modal-close {
+    position: sticky;
+    top: 0.75rem;
+    float: right;
+    margin-top: 0.75rem;
+    margin-right: 0.75rem;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: var(--color-white);
+    color: var(--color-sage);
+    border: 1px solid var(--color-border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    z-index: 10;
+    transition: var(--transition-smooth);
+}
 
-        .modal-image-wrap {
-            background-color: var(--color-product-bg);
-            min-height: 280px;
-            max-height: 460px;
-        }
+.modal-close:hover {
+    background-color: var(--color-sage);
+    color: var(--color-white);
+}
 
-        .modal-image-wrap img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+.modal-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+}
 
-        .modal-info {
-            padding: 2rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 1.25rem;
-        }
+@media (min-width: 768px) {
+    .modal-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.modal-image-wrap {
+    background-color: var(--color-product-bg);
+    height: 220px;
+    overflow: hidden;
+}
+
+@media (min-width: 768px) {
+    .modal-image-wrap {
+        height: auto;
+        min-height: 340px;
+        max-height: 500px;
+    }
+}
+
+.modal-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.modal-info {
+    padding: 1.25rem 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+    .modal-info {
+        padding: 2rem;
+    }
+}
+
+.modal-info .gallery-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    width: 100%;
+    margin-top: 0.25rem;
+}
+
+.modal-info .btn-add-cart,
+.modal-info .btn-wa-direct {
+    width: 100%;
+    min-height: 44px;
+    flex-shrink: 0;
+}
 
         /* =========================================================
            8. TIROIR PANIER & PIED DE PAGE
@@ -1385,7 +1438,31 @@
             opacity: 1;
             transform: translateX(-50%) translateY(0);
         }
-    </style>
+
+        .cart-remove-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: rgba(180, 50, 50, 0.08);
+    color: #B43232;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+    transition: var(--transition-smooth);
+}
+
+.cart-remove-btn:hover {
+    background-color: #B43232;
+    color: var(--color-white);
+    transform: scale(1.05);
+}
+</style>
+
+
+
+
     <!-- FEUILLE DE STYLE CSS PURE PERSONNALISÉE -->
     <style>
         /* =========================================================
@@ -4744,6 +4821,15 @@
             saveCart();
         }
 
+       function removeFromCart(index) {
+            const removed = cart[index];
+            cart.splice(index, 1);
+            saveCart();
+            if (removed) {
+                showToast(`"${removed.name}" retiré du panier`);
+            }
+        }
+
         function renderCart() {
             const badge = document.getElementById("cart-badge");
             const list = document.getElementById("cart-items-list");
@@ -4767,14 +4853,18 @@
                         <div class="cart-item-name">${item.name}</div>
                         <div class="cart-item-price">${formatPrice(item.price)}</div>
                         <div class="cart-qty-controls">
-                            <button type="button" class="qty-btn" onclick="updateQty(${idx}, -1)">-</button>
+                            <button type="button" class="qty-btn" onclick="updateQty(${idx}, -1)" aria-label="Diminuer la quantité">-</button>
                             <span style="font-size: 0.85rem; font-weight: 600;">${item.qty}</span>
-                            <button type="button" class="qty-btn" onclick="updateQty(${idx}, 1)">+</button>
+                            <button type="button" class="qty-btn" onclick="updateQty(${idx}, 1)" aria-label="Augmenter la quantité">+</button>
                         </div>
                     </div>
+                    <button type="button" class="cart-remove-btn" onclick="removeFromCart(${idx})" aria-label="Supprimer ${item.name} du panier" title="Supprimer">
+                        <i class="ph ph-trash"></i>
+                    </button>
                 </div>
             `).join("");
         }
+
 
         function toggleCart() {
             document.getElementById("cart-drawer").classList.toggle("open");
