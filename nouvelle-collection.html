@@ -1,0 +1,4829 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nouvelle Collection — Boutique Santé et Bien Être</title>
+    <link rel="icon" type="image/jpeg" href="IMGSANTEBN/imglogo.jpeg">
+
+    <!-- Polices Google Fonts : Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Icônes Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- FEUILLE DE STYLE CSS PURE PERSONNALISÉE -->
+    <style>
+        /* =========================================================
+           1. VARIABLES CSS & DESIGN TOKENS (IDENTIQUES À L'ACCUEIL)
+           ========================================================= */
+        :root {
+            --color-ivory: #FAF8F5;
+            --color-ivory-dark: #F1EDE6;
+            --color-product-bg: #F3EFEA;
+            --color-white: #FFFFFF;
+            --color-sage: #2C4C3B;
+            --color-sage-light: #3D6650;
+            --color-sage-dark: #1E3529;
+            --color-sage-muted: #E8EFEA;
+            --color-gold: #C5A059;
+            --color-gold-light: #D9B979;
+            --color-gold-dark: #A68341;
+            --color-text: #2A2A2A;
+            --color-text-muted: #6E6A63;
+            --color-whatsapp: #25D366;
+            --color-whatsapp-dark: #1FB858;
+            --color-border: rgba(44, 76, 59, 0.12);
+
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+            --shadow-soft: 0 12px 40px -10px rgba(44, 76, 59, 0.09);
+            --shadow-card: 0 6px 24px -4px rgba(42, 42, 42, 0.05);
+            --shadow-hover: 0 18px 38px -8px rgba(44, 76, 59, 0.14);
+
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 36px;
+            --radius-full: 9999px;
+
+            --transition-smooth: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            --container-max: 1240px;
+        }
+
+        /* =========================================================
+           2. RESET & BASE
+           ========================================================= */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background-color: var(--color-ivory);
+            color: var(--color-text);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background-color: var(--color-sage);
+            color: var(--color-ivory);
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+
+        ::-webkit-scrollbar {
+            width: 7px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--color-ivory);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-gold);
+            border-radius: var(--radius-full);
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                padding: 0 2rem;
+            }
+        }
+
+        /* =========================================================
+           3. ANIMATIONS AU SCROLL
+           ========================================================= */
+        .reveal {
+            opacity: 0;
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal-up {
+            transform: translateY(36px);
+        }
+
+        .reveal-left {
+            transform: translateX(-36px);
+        }
+
+        .reveal-right {
+            transform: translateX(36px);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translate(0, 0) scale(1);
+        }
+
+        .delay-100 {
+            transition-delay: 0.1s;
+        }
+
+        .delay-200 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-300 {
+            transition-delay: 0.3s;
+        }
+
+        .delay-400 {
+            transition-delay: 0.4s;
+        }
+
+        /* =========================================================
+           4. BANNIÈRE D'ANNONCE & NAVIGATION
+           ========================================================= */
+        .announcement-bar {
+            background-color: var(--color-sage);
+            color: var(--color-ivory);
+            text-align: center;
+            padding: 0.65rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 300;
+            letter-spacing: 0.03em;
+        }
+
+        .announcement-bar a {
+            color: var(--color-gold-light);
+            font-weight: 500;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            transition: color 0.2s;
+        }
+
+        .announcement-bar a:hover {
+            color: var(--color-white);
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background-color: rgba(250, 248, 245, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--color-border);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 4px 20px rgba(44, 76, 59, 0.06);
+        }
+
+        .navbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 82px;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background-color: var(--color-sage-dark);
+            border: 2px solid rgba(197, 160, 89, 0.65);
+            overflow: hidden;
+            isolation: isolate;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(44, 76, 59, 0.18);
+            transition: transform 0.3s ease;
+        }
+
+        @media (min-width: 768px) {
+            .brand-icon {
+                width: 56px;
+                height: 56px;
+            }
+        }
+
+        .brand-icon img,
+        .footer-brand-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 43%;
+            transform: scale(1.32);
+        }
+
+        .brand-logo:hover .brand-icon {
+            transform: scale(1.06) rotate(-5deg);
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-title {
+            font-family: var(--font-serif);
+            font-size: 1.55rem;
+            font-weight: 600;
+            color: var(--color-sage);
+            line-height: 1;
+        }
+
+        .brand-subtitle {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.24em;
+            color: var(--color-gold-dark);
+            font-weight: 600;
+            margin-top: 3px;
+        }
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        @media (min-width: 960px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--color-text);
+            position: relative;
+            padding: 0.4rem 0;
+            transition: color 0.25s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--color-sage);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .cart-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            background-color: var(--color-sage);
+            color: var(--color-ivory);
+            padding: 0.65rem 1.25rem;
+            border-radius: var(--radius-full);
+            font-size: 0.88rem;
+            font-weight: 500;
+            box-shadow: 0 4px 14px rgba(44, 76, 59, 0.2);
+            transition: var(--transition-smooth);
+        }
+
+        .cart-trigger:hover {
+            background-color: var(--color-sage-dark);
+            transform: translateY(-2px);
+        }
+
+        .cart-trigger i {
+            color: var(--color-gold-light);
+            font-size: 1.15rem;
+        }
+
+        .cart-trigger-label {
+            display: none;
+        }
+
+        @media (min-width: 540px) {
+            .cart-trigger-label {
+                display: inline;
+            }
+        }
+
+        .cart-badge {
+            background-color: var(--color-gold);
+            color: var(--color-white);
+            font-size: 0.72rem;
+            font-weight: 700;
+            min-width: 22px;
+            height: 22px;
+            padding: 0 6px;
+            border-radius: var(--radius-full);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Menu Mobile */
+        .mobile-menu-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-sm);
+            color: var(--color-sage);
+        }
+
+        .hamburger-lines {
+            position: relative;
+            width: 22px;
+            height: 16px;
+            display: block;
+        }
+
+        .hamburger-lines span {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            border-radius: var(--radius-full);
+            background-color: currentColor;
+            transition: transform 0.3s ease, opacity 0.2s ease;
+        }
+
+        .hamburger-lines span:nth-child(1) {
+            top: 0;
+        }
+
+        .hamburger-lines span:nth-child(2) {
+            top: 7px;
+        }
+
+        .hamburger-lines span:nth-child(3) {
+            top: 14px;
+        }
+
+        .mobile-menu-btn[aria-expanded="true"] .hamburger-lines span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .mobile-menu-btn[aria-expanded="true"] .hamburger-lines span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu-btn[aria-expanded="true"] .hamburger-lines span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        .mobile-nav {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            z-index: 45;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--color-ivory);
+            border-bottom: 1px solid var(--color-border);
+            box-shadow: 0 18px 36px -10px rgba(44, 76, 59, 0.16);
+            padding: 1rem 1.25rem 1.5rem;
+            gap: 0.45rem;
+        }
+
+        .mobile-nav[hidden] {
+            display: none;
+        }
+
+        .mobile-nav a {
+            padding: 0.8rem 1rem;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            color: var(--color-text);
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .mobile-nav a:hover,
+        .mobile-nav a.active {
+            background-color: var(--color-sage-muted);
+            color: var(--color-sage);
+        }
+
+        @media (min-width: 960px) {
+
+            .mobile-menu-btn,
+            .mobile-nav {
+                display: none;
+            }
+        }
+
+        /* =========================================================
+           5. SECTION HERO — NOUVELLE COLLECTION
+           ========================================================= */
+        .collection-hero {
+            position: relative;
+            padding: 3.25rem 0 4.5rem;
+            overflow: hidden;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        @media (min-width: 992px) {
+            .collection-hero {
+                padding: 4.5rem 0 5.5rem;
+            }
+        }
+
+        .hero-blob-1 {
+            position: absolute;
+            top: -80px;
+            right: -100px;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(44, 76, 59, 0.07) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .hero-blob-2 {
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(197, 160, 89, 0.13) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .breadcrumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+            margin-bottom: 1.25rem;
+        }
+
+        .breadcrumb a:hover {
+            color: var(--color-sage);
+            text-decoration: underline;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (min-width: 992px) {
+            .hero-grid {
+                grid-template-columns: 1.05fr 0.95fr;
+                gap: 4rem;
+            }
+        }
+
+        .hero-content {
+            text-align: center;
+        }
+
+        @media (min-width: 992px) {
+            .hero-content {
+                text-align: left;
+            }
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--color-sage-muted);
+            color: var(--color-sage);
+            padding: 0.45rem 1.15rem;
+            border-radius: var(--radius-full);
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            margin-bottom: 1.4rem;
+        }
+
+        .hero-pill i {
+            color: var(--color-gold-dark);
+            font-size: 0.95rem;
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2.6rem, 5vw, 4.25rem);
+            font-weight: 600;
+            color: var(--color-sage);
+            line-height: 1.08;
+            margin-bottom: 1.3rem;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            font-weight: 400;
+            color: var(--color-gold-dark);
+        }
+
+        .hero-description {
+            font-size: 1.04rem;
+            color: var(--color-text-muted);
+            font-weight: 300;
+            max-width: 540px;
+            margin: 0 auto 2.1rem;
+            line-height: 1.75;
+        }
+
+        @media (min-width: 992px) {
+            .hero-description {
+                margin-left: 0;
+            }
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2.5rem;
+        }
+
+        @media (min-width: 540px) {
+            .hero-buttons {
+                flex-direction: row;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .hero-buttons {
+                justify-content: flex-start;
+            }
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            background-color: var(--color-sage);
+            color: var(--color-ivory);
+            padding: 1rem 2rem;
+            border-radius: var(--radius-full);
+            font-size: 0.92rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-smooth);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-sage-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            background-color: var(--color-white);
+            color: var(--color-sage);
+            border: 1px solid rgba(44, 76, 59, 0.25);
+            padding: 1rem 1.85rem;
+            border-radius: var(--radius-full);
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--color-sage);
+            background-color: var(--color-sage-muted);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary i {
+            color: var(--color-whatsapp);
+            font-size: 1.25rem;
+        }
+
+        .hero-highlights {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            padding-top: 1.65rem;
+            border-top: 1px solid var(--color-border);
+            max-width: 470px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 992px) {
+            .hero-highlights {
+                margin-left: 0;
+            }
+        }
+
+        .stat-value {
+            font-family: var(--font-serif);
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--color-sage);
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--color-text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Vitrine visuelle asymétrique dans le Hero */
+        .hero-collage {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 1rem;
+            max-width: 520px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        @media (min-width: 992px) {
+            .hero-collage {
+                max-width: none;
+            }
+        }
+
+        .collage-main {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            aspect-ratio: 3 / 4;
+            border: 1px solid rgba(197, 160, 89, 0.4);
+            box-shadow: var(--shadow-soft);
+            background-color: var(--color-white);
+        }
+
+        .collage-main img,
+        .collage-sub-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .collage-main:hover img,
+        .collage-sub-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .collage-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background-color: rgba(44, 76, 59, 0.92);
+            color: var(--color-ivory);
+            padding: 0.4rem 0.9rem;
+            border-radius: var(--radius-full);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border: 1px solid rgba(197, 160, 89, 0.5);
+        }
+
+        .collage-caption {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            right: 1rem;
+            background-color: rgba(250, 248, 245, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 0.85rem 1rem;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(197, 160, 89, 0.35);
+        }
+
+        .collage-caption-title {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--color-sage);
+            line-height: 1.2;
+        }
+
+        .collage-caption-sub {
+            font-size: 0.76rem;
+            color: var(--color-gold-dark);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .collage-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .collage-sub-card {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            flex: 1;
+            min-height: 170px;
+            border: 1px solid rgba(197, 160, 89, 0.35);
+            box-shadow: var(--shadow-card);
+            background-color: var(--color-white);
+        }
+
+        .collage-sub-label {
+            position: absolute;
+            bottom: 0.7rem;
+            left: 0.7rem;
+            right: 0.7rem;
+            background-color: rgba(250, 248, 245, 0.92);
+            padding: 0.45rem 0.75rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--color-sage);
+            text-align: center;
+        }
+
+        /* =========================================================
+           6. SECTION GALERIE — NOUVELLE COLLECTION
+           ========================================================= */
+        .gallery-section {
+            padding: 5rem 0 6rem;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 2.75rem;
+        }
+
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+            color: var(--color-gold-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2.1rem, 4vw, 3.1rem);
+            font-weight: 600;
+            color: var(--color-sage);
+            line-height: 1.15;
+            margin-bottom: 0.85rem;
+        }
+
+        .section-subtitle {
+            font-size: 0.96rem;
+            color: var(--color-text-muted);
+            font-weight: 300;
+        }
+
+        /* Filtres de la galerie */
+        .gallery-filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.65rem;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.65rem 1.35rem;
+            border-radius: var(--radius-full);
+            font-size: 0.85rem;
+            font-weight: 500;
+            background-color: var(--color-white);
+            color: var(--color-text);
+            border: 1px solid var(--color-border);
+            transition: var(--transition-smooth);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--color-sage);
+            color: var(--color-sage);
+        }
+
+        .filter-btn.active {
+            background-color: var(--color-sage);
+            color: var(--color-ivory);
+            border-color: var(--color-sage);
+            box-shadow: 0 6px 16px rgba(44, 76, 59, 0.18);
+        }
+
+        /* Grille de la galerie éditoriale & produits */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.75rem;
+        }
+
+        @media (min-width: 640px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+            }
+
+            /* Mise en avant visuelle de la 1ère carte sur grand écran */
+            .gallery-card.featured {
+                grid-column: span 2;
+            }
+        }
+
+        .gallery-card {
+            background-color: var(--color-white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(197, 160, 89, 0.45);
+        }
+
+        .gallery-media {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            background-color: var(--color-product-bg);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        @media (min-width: 1024px) {
+            .gallery-card.featured .gallery-media {
+                aspect-ratio: 16 / 9;
+            }
+        }
+
+        .gallery-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .gallery-card:hover .gallery-media img {
+            transform: scale(1.06);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(30, 53, 41, 0.55) 0%, transparent 55%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            padding: 1rem;
+        }
+
+        .gallery-card:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background-color: rgba(250, 248, 245, 0.94);
+            color: var(--color-sage);
+            padding: 0.38rem 0.85rem;
+            border-radius: var(--radius-full);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            border: 1px solid rgba(197, 160, 89, 0.45);
+            z-index: 2;
+        }
+
+        .gallery-zoom-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background-color: var(--color-ivory);
+            color: var(--color-sage);
+            padding: 0.5rem 0.95rem;
+            border-radius: var(--radius-full);
+            font-size: 0.78rem;
+            font-weight: 600;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+        }
+
+        .gallery-body {
+            padding: 1.45rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+            gap: 1.15rem;
+        }
+
+        .gallery-cat {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--color-gold-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .gallery-title {
+            font-family: var(--font-serif);
+            font-size: 1.42rem;
+            font-weight: 600;
+            color: var(--color-sage);
+            line-height: 1.22;
+            margin-bottom: 0.45rem;
+            cursor: pointer;
+        }
+
+        .gallery-title:hover {
+            color: var(--color-gold-dark);
+        }
+
+        .gallery-desc {
+            font-size: 0.86rem;
+            color: var(--color-text-muted);
+            line-height: 1.55;
+        }
+
+        .gallery-footer {
+            border-top: 1px solid var(--color-border);
+            padding-top: 1rem;
+        }
+
+        .gallery-price-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 0.85rem;
+        }
+
+        .gallery-price {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--color-sage);
+        }
+
+        .gallery-volume {
+            font-size: 0.78rem;
+            color: var(--color-text-muted);
+        }
+
+        .gallery-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.55rem;
+        }
+
+        .btn-add-cart {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 0.72rem 1rem;
+            border-radius: var(--radius-full);
+            background-color: var(--color-sage-muted);
+            color: var(--color-sage);
+            font-size: 0.84rem;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-add-cart:hover {
+            background-color: var(--color-sage);
+            color: var(--color-ivory);
+        }
+
+        .btn-wa-direct {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 0.74rem 1rem;
+            border-radius: var(--radius-full);
+            background-color: var(--color-whatsapp);
+            color: var(--color-white);
+            font-size: 0.84rem;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-wa-direct:hover {
+            background-color: var(--color-whatsapp-dark);
+            transform: translateY(-1px);
+        }
+
+        /* =========================================================
+           7. MODALE APERÇU GALERIE / LIGHTBOX
+           ========================================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(24, 38, 30, 0.65);
+            backdrop-filter: blur(6px);
+            z-index: 60;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background-color: var(--color-ivory);
+            border-radius: var(--radius-xl);
+            max-width: 860px;
+            width: 100%;
+            overflow: hidden;
+            border: 1px solid rgba(197, 160, 89, 0.45);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: var(--color-white);
+            color: var(--color-sage);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow-card);
+            z-index: 5;
+        }
+
+        .modal-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 768px) {
+            .modal-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .modal-image-wrap {
+            background-color: var(--color-product-bg);
+            min-height: 280px;
+            max-height: 460px;
+        }
+
+        .modal-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-info {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.25rem;
+        }
+
+        /* =========================================================
+           8. TIROIR PANIER & PIED DE PAGE
+           ========================================================= */
+        .cart-drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(24, 38, 30, 0.55);
+            backdrop-filter: blur(4px);
+            z-index: 65;
+            display: none;
+        }
+
+        .cart-drawer-backdrop.open {
+            display: block;
+        }
+
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            max-width: 410px;
+            background-color: var(--color-ivory);
+            z-index: 70;
+            transform: translateX(100%);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            flex-direction: column;
+            box-shadow: -12px 0 40px rgba(0, 0, 0, 0.16);
+        }
+
+        .cart-drawer.open {
+            transform: translateX(0);
+        }
+
+        .cart-drawer-header {
+            padding: 1.35rem 1.5rem;
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--color-white);
+        }
+
+        .cart-drawer-title {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--color-sage);
+        }
+
+        .cart-items-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 0.9rem;
+            background-color: var(--color-white);
+            padding: 0.85rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--color-border);
+            align-items: center;
+        }
+
+        .cart-item img {
+            width: 62px;
+            height: 62px;
+            border-radius: var(--radius-sm);
+            object-fit: cover;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-family: var(--font-serif);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--color-sage);
+        }
+
+        .cart-item-price {
+            font-size: 0.82rem;
+            color: var(--color-gold-dark);
+            font-weight: 600;
+        }
+
+        .cart-qty-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.35rem;
+        }
+
+        .qty-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: var(--color-sage-muted);
+            color: var(--color-sage);
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-drawer-footer {
+            padding: 1.35rem 1.5rem;
+            border-top: 1px solid var(--color-border);
+            background-color: var(--color-white);
+        }
+
+        .cart-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: var(--color-sage);
+        }
+
+        .site-footer {
+            background-color: var(--color-sage-dark);
+            color: var(--color-ivory);
+            padding: 3.5rem 0 2rem;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(250, 248, 245, 0.14);
+            padding-bottom: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-inner {
+                flex-direction: row;
+                align-items: center;
+            }
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .footer-brand-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--color-gold);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            font-size: 0.88rem;
+            color: rgba(250, 248, 245, 0.85);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-gold-light);
+        }
+
+        .footer-bottom {
+            padding-top: 1.5rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: rgba(250, 248, 245, 0.68);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: var(--color-sage);
+            color: var(--color-ivory);
+            padding: 0.75rem 1.4rem;
+            border-radius: var(--radius-full);
+            font-size: 0.86rem;
+            box-shadow: var(--shadow-hover);
+            z-index: 80;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+    <!-- FEUILLE DE STYLE CSS PURE PERSONNALISÉE -->
+    <style>
+        /* =========================================================
+           1. VARIABLES CSS & DESIGN TOKENS
+           ========================================================= */
+        :root {
+            --color-ivory: #FAF8F5;
+            --color-ivory-dark: #F1EDE6;
+            --color-product-bg: #F3EFEA;
+            --color-white: #FFFFFF;
+            --color-sage: #2C4C3B;
+            --color-sage-light: #3D6650;
+            --color-sage-dark: #1E3529;
+            --color-sage-muted: #E8EFEA;
+            --color-gold: #C5A059;
+            --color-gold-light: #D9B979;
+            --color-gold-dark: #A68341;
+            --color-text: #2A2A2A;
+            --color-text-muted: #6E6A63;
+            --color-whatsapp: #25D366;
+            --color-whatsapp-dark: #1FB858;
+            --color-border: rgba(44, 76, 59, 0.12);
+
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+            --shadow-soft: 0 12px 40px -10px rgba(44, 76, 59, 0.09);
+            --shadow-card: 0 6px 24px -4px rgba(42, 42, 42, 0.05);
+            --shadow-hover: 0 18px 38px -8px rgba(44, 76, 59, 0.14);
+
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 36px;
+            --radius-full: 9999px;
+
+            --transition-smooth: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            --container-max: 1240px;
+        }
+
+        /* =========================================================
+           2. RESET & BASE
+           ========================================================= */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background-color: var(--color-ivory);
+            color: var(--color-text);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background-color: var(--color-sage);
+            color: var(--color-ivory);
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+
+        /* Barre de défilement personnalisée */
+        ::-webkit-scrollbar {
+            width: 7px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--color-ivory);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-gold);
+            border-radius: var(--radius-full);
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                padding: 0 2rem;
+            }
+        }
+
+        /* =========================================================
+           3. ANIMATIONS AU SCROLL (SCROLL REVEAL)
+           ========================================================= */
+        .reveal {
+            opacity: 0;
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal-up {
+            transform: translateY(36px);
+        }
+
+        .reveal-left {
+            transform: translateX(-36px);
+        }
+
+        .reveal-right {
+            transform: translateX(36px);
+        }
+
+        .reveal-scale {
+            transform: scale(0.95);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translate(0, 0) scale(1);
+        }
+
+        /* Délais échelonnés */
+        .delay-100 {
+            transition-delay: 0.1s;
+        }
+
+        .delay-200 {
+            transition-delay: 0.2s;
+        }
+
+        .delay-300 {
+            transition-delay: 0.3s;
+        }
+
+        .delay-400 {
+            transition-delay: 0.4s;
+        }
+
+        /* =========================================================
+           4. BANNIÈRE D'ANNONCE & NAVIGATION
+           ========================================================= */
+        .announcement-bar {
+            background-color: var(--color-sage);
+            color: var(--color-ivory);
+            text-align: center;
+            padding: 0.65rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 300;
+            letter-spacing: 0.03em;
+        }
+
+        .announcement-bar a {
+            color: var(--color-gold-light);
+            font-weight: 500;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            transition: color 0.2s;
+        }
+
+        .announcement-bar a:hover {
+            color: var(--color-white);
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background-color: rgba(250, 248, 245, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--color-border);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            box-shadow: 0 4px 20px rgba(44, 76, 59, 0.06);
+        }
+
+        .navbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 82px;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background-color: var(--color-sage-dark);
+            border: 2px solid rgba(197, 160, 89, 0.65);
+            overflow: hidden;
+            isolation: isolate;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(44, 76, 59, 0.18);
+            transition: transform 0.3s ease;
+        }
+
+        @media (min-width: 768px) {
+            .brand-icon {
+                width: 56px;
+                height: 56px;
+            }
+        }
+
+        .brand-icon img,
+        .footer-brand-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 43%;
+            transform: scale(1.32);
+        }
+
+        .brand-logo:hover .brand-icon {
+            transform: scale(1.06) rotate(-5deg);
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-title {
+            font-family: var(--font-serif);
+            font-size: 1.55rem;
+            font-weight: 600;
+            color: var(--color-sage);
+            line-height: 1;
+        }
+
+        .brand-subtitle {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.24em;
+            color: var(--color-gold-dark);
+            font-weight: 600;
+            margin-top: 3px;
+        }
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 2.2rem;
+        }
+
+        @media (min-width: 900px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--color-text);
+            position: relative;
+            padding: 0.4rem 0;
+            transition: color 0.25s;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--color-sage);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .cart-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            background-color: var(--color-sage);
+            color: var(--color-ivory);
+            padding: 0.65rem 1.25rem;
+            border-radius: var(--radius-full);
+            font-size: 0.88rem;
+            font-weight: 500;
+            box-shadow: 0 4px 14px rgba(44, 76, 59, 0.2);
+            transition: var(--transition-smooth);
+        }
+
+        .cart-trigger:hover {
+            background-color: var(--color-sage-dark);
+            transform: translateY(-2px);
+        }
+
+        .cart-trigger i {
+            color: var(--color-gold-light);
+            font-size: 1.15rem;
+        }
+
+        .cart-trigger-label {
+            display: none;
+        }
+
+        @media (min-width: 540px) {
+            .cart-trigger-label {
+                display: inline;
+            }
+        }
+
+        .cart-badge {
+            background-color: var(--color-gold);
+            color: var(--color-white);
+            font-size: 0.72rem;
+            font-weight: 700;
+            min-width: 22px;
+            height: 22px;
+            padding: 0 6px;
+            border-radius: var(--radius-full);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-menu-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-sm);
+            color: var(--color-sage);
+            touch-action: manipulation;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .mobile-menu-btn:hover {
+            background-color: var(--color-sage-muted);
+        }
+
+        .mobile-menu-btn:active {
+            transform: scale(0.95);
+        }
+
+        .mobile-menu-btn:focus-visible {
+            outline: 2px solid var(--color-sage);
+            outline-offset: 2px;
+        }
+
+        .hamburger-lines {
+            position: relative;
+            width: 22px;
+            height: 16px;
+            display: block;
+        }
+
+        .hamburger-lines span {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            border-radius: var(--radius-full);
+            background-color: currentColor;
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.2s ease;
+        }
+
+        .hamburger-lines span:nth-child(1) {
+            top: 0;
+        }
+
+        .hamburger-lines span:nth-child(2) {
+            top: 7px;
+        }
+
+        .hamburger-lines span:nth-child(3) {
+            top: 14px;
+        }
+
+        .mobile-menu-btn[aria-expanded="true"] .hamburger-lines span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .mobile-menu-btn[aria-expanded="true"] .hamburger-lines span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0.3);
+        }
+
+        .mobile-menu-btn[aria-expanded="true"] .hamburger-lines span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        .mobile-nav {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            z-index: 45;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--color-ivory);
+            border-bottom: 1px solid var(--color-border);
+            box-shadow: 0 18px 36px -10px rgba(44, 76, 59, 0.16);
+            padding: 1rem 1.25rem 1.5rem;
+            gap: 0.45rem;
+            opacity: 1;
+            translate: 0 0;
+            clip-path: inset(0 0 -48px 0);
+            transition:
+                display 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                translate 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                clip-path 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+            transition-behavior: allow-discrete;
+        }
+
+        @starting-style {
+            .mobile-nav {
+                opacity: 0;
+                translate: 0 -10px;
+                clip-path: inset(0 0 100% 0);
+            }
+        }
+
+        .mobile-nav:where([hidden], [data-closing]) {
+            opacity: 0;
+            translate: 0 -10px;
+            clip-path: inset(0 0 100% 0);
+            pointer-events: none;
+        }
+
+        .mobile-nav[hidden] {
+            display: none;
+        }
+
+        .mobile-nav a {
+            padding: 0.8rem 1rem;
+            border-radius: var(--radius-sm);
+            font-weight: 500;
+            color: var(--color-text);
+            opacity: 1;
+            translate: 0 0;
+            transition:
+                background-color 0.2s ease,
+                color 0.2s ease,
+                opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                translate 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @starting-style {
+            .mobile-nav a {
+                opacity: 0;
+                translate: 0 -8px;
+            }
+        }
+
+        .mobile-nav:where([hidden], [data-closing]) a {
+            opacity: 0;
+            translate: 0 -8px;
+            transition-delay: 0s;
+        }
+
+        .mobile-nav a:nth-child(2) {
+            transition-delay: 0s, 0s, 0.04s, 0.04s;
+        }
+
+        .mobile-nav a:nth-child(3) {
+            transition-delay: 0s, 0s, 0.08s, 0.08s;
+        }
+
+        .mobile-nav a:nth-child(4) {
+            transition-delay: 0s, 0s, 0.12s, 0.12s;
+        }
+
+        .mobile-nav a:hover {
+            background-color: var(--color-sage-muted);
+            color: var(--color-sage);
+        }
+
+        .mobile-nav a:focus-visible {
+            outline: 2px solid var(--color-sage);
+            outline-offset: 2px;
+        }
+
+        @media (min-width: 900px) {
+
+            .mobile-menu-btn,
+            .mobile-nav {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hamburger-lines span {
+                transition-duration: 0.05s;
+            }
+
+            .mobile-nav,
+            .mobile-nav a {
+                translate: none;
+                clip-path: none;
+                transition-duration: 0.1s;
+                transition-delay: 0s;
+            }
+
+            @starting-style {
+
+                .mobile-nav,
+                .mobile-nav a {
+                    translate: none;
+                    clip-path: none;
+                }
+            }
+
+            .mobile-nav:where([hidden], [data-closing]),
+            .mobile-nav:where([hidden], [data-closing]) a {
+                translate: none;
+                clip-path: none;
+            }
+        }
+
+        /* =========================================================
+           5. SECTION HÉRO
+           ========================================================= */
+        .hero-section {
+            position: relative;
+            padding: 3rem 0 4.5rem;
+            overflow: hidden;
+        }
+
+        @media (min-width: 992px) {
+            .hero-section {
+                padding: 4.5rem 0 6rem;
+            }
+        }
+
+        .hero-blob-1 {
+            position: absolute;
+            top: -80px;
+            right: -100px;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(44, 76, 59, 0.07) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .hero-blob-2 {
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(197, 160, 89, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (min-width: 992px) {
+            .hero-grid {
+                grid-template-columns: 1.05fr 0.95fr;
+                gap: 4rem;
+            }
+        }
+
+        .hero-content {
+            text-align: center;
+        }
+
+        @media (min-width: 992px) {
+            .hero-content {
+                text-align: left;
+            }
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--color-sage-muted);
+            color: var(--color-sage);
+            padding: 0.45rem 1.1rem;
+            border-radius: var(--radius-full);
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-pill i {
+            color: var(--color-gold-dark);
+            font-size: 0.95rem;
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2.65rem, 5.2vw, 4.35rem);
+            font-weight: 600;
+            color: var(--color-sage);
+            line-height: 1.08;
+            margin-bottom: 1.35rem;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            font-weight: 400;
+            color: var(--color-gold-dark);
+        }
+
+        .hero-description {
+            font-size: 1.05rem;
+            color: var(--color-text-muted);
+            font-weight: 300;
+            max-width: 540px;
+            margin: 0 auto 2.2rem;
+            line-height: 1.75;
+        }
+
+        @media (min-width: 992px) {
+            .hero-description {
+                margin-left: 0;
+            }
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2.75rem;
+        }
+
+        @media (min-width: 540px) {
+            .hero-buttons {
+                flex-direction: row;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .hero-buttons {
+                justify-content: flex-start;
+            }
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            background-color: var(--color-sage);
+            color: var(--color-ivory);
+            padding: 1rem 2rem;
+            border-radius: var(--radius-full);
+            font-size: 0.92rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-smooth);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-sage-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            background-color: var(--color-white);
+            color: var(--color-sage);
+            border: 1px solid rgba(44, 76, 59, 0.25);
+            padding: 1rem 1.85rem;
+            border-radius: var(--radius-full);
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--color-sage);
+            background-color: var(--color-sage-muted);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary i {
+            color: var(--color-whatsapp);
+            font-size: 1.25rem;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            padding-top: 1.75rem;
+            border-top: 1px solid var(--color-border);
+            max-width: 460px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 992px) {
+            .hero-stats {
+                margin-left: 0;
+            }
+        }
+
+        .stat-value {
+            font-family: var(--font-serif);
+            font-size: 1.85rem;
+            font-weight: 600;
+            color: var(--color-sage);
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--color-text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .hero-visual {
+            position: relative;
+            max-width: 480px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        @media (min-width: 992px) {
+            .hero-visual {
+                max-width: none;
+            }
+        }
+
+        .hero-image-frame {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            aspect-ratio: 4 / 5;
+            background-color: var(--color-white);
+            border: 1px solid rgba(197, 160, 89, 0.35);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .carousel-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            overscroll-behavior-x: contain;
+            touch-action: manipulation;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        .carousel-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .carousel-track:focus-visible {
+            outline: 2px solid var(--color-sage);
+            outline-offset: -3px;
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .carousel-track {
+                scroll-behavior: smooth;
+            }
+        }
+
+        .carousel-slide {
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+            scroll-snap-align: center;
+        }
+
+        .carousel-track> :first-child {
+            order: clamp(0, var(--current) - (var(--children-count, sibling-count()) - 2), 1);
+        }
+
+        .carousel-track> :last-child {
+            order: calc(-1 * clamp(0, 1 - var(--current), 1));
+        }
+
+        .hero-image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.9s ease;
+        }
+
+        .hero-image-frame:hover img {
+            transform: scale(1.03);
+        }
+
+        .carousel-controls {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            padding: 0 0.85rem;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .hero-carousel .carousel-controls {
+            top: 43%;
+        }
+
+        .carousel-btn {
+            pointer-events: auto;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(250, 248, 245, 0.9);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(197, 160, 89, 0.5);
+            color: var(--color-sage);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            box-shadow: 0 4px 14px rgba(44, 76, 59, 0.14);
+            touch-action: manipulation;
+            transition: var(--transition-smooth);
+        }
+
+        .carousel-btn:hover {
+            background-color: var(--color-sage);
+            color: var(--color-ivory);
+            border-color: var(--color-sage);
+            transform: scale(1.06);
+        }
+
+        .carousel-btn:focus-visible {
+            outline: 2px solid var(--color-sage);
+            outline-offset: 2px;
+        }
+
+        .carousel-markers {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.35rem;
+            margin-top: 0.95rem;
+        }
+
+        .carousel-markers button {
+            min-width: 28px;
+            height: 28px;
+            padding: 0 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            touch-action: manipulation;
+        }
+
+        .carousel-markers button::before {
+            content: '';
+            display: block;
+            width: 10px;
+            height: 10px;
+            border-radius: var(--radius-full);
+            background-color: rgba(44, 76, 59, 0.35);
+            border: 1px solid rgba(44, 76, 59, 0.45);
+            transition: width 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .carousel-markers button:hover::before {
+            background-color: rgba(44, 76, 59, 0.65);
+        }
+
+        .carousel-markers button[aria-current="true"]::before {
+            width: 26px;
+            background-color: var(--color-sage);
+            border-color: var(--color-gold);
+            box-shadow: 0 2px 8px rgba(44, 76, 59, 0.25);
+        }
+
+        .carousel-markers button:focus-visible {
+            outline: 2px solid var(--color-sage);
+            outline-offset: 2px;
+            border-radius: var(--radius-full);
+        }
+
+        .hero-floating-card {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 1.5rem;
+            right: 1.5rem;
+            z-index: 2;
+            background-color: rgba(250, 248, 245, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 1.25rem;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(197, 160, 89, 0.4);
+            box-shadow: var(--shadow-card);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        @media (min-width: 540px) {
+            .hero-floating-card {
+                right: auto;
+                max-width: 340px;
+            }
+        }
+
+        .floating-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background-color: var(--color-sage-muted);
+            color: var(--color-gold-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .floating-card-title {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--color-sage);
+            line-height: 1.2;
+        }
+
+        .floating-card-sub {
+            font-size: 0.78rem;
+            color: var(--color-text-muted);
+            margin-top: 2px;
+        }
+
+        /* =========================================================
+           6. BANNIÈRE D'ENGAGEMENTS
+           ========================================================= */
+        .commitments-strip {
+            background-color: var(--color-white);
+            border-top: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+            padding: 2.25rem 0;
+        }
+
+        .commitments-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.75rem;
+        }
+
+        @media (min-width: 768px) {
+            .commitments-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2.5rem;
+            }
+        }
+
+        .commitment-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .commitment-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background-color: var(--color-sage-muted);
+            color: var(--color-sage);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.45rem;
+            flex-shrink: 0;
+        }
+
+        .commitment-title {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--color-sage);
+            margin-bottom: 0.25rem;
+        }
+
+        .commitment-desc {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            line-height: 1.55;
+        }
+
+        /* =========================================================
+           7. SECTION CATALOGUE & FILTRES
+           ========================================================= */
+        .catalog-section {
+            padding: 5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 660px;
+            margin: 0 auto 3rem;
+        }
+
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+            color: var(--color-gold-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2.1rem, 4vw, 3.1rem);
+            font-weight: 600;
+            color: var(--color-sage);
+            line-height: 1.15;
+            margin-bottom: 0.85rem;
+        }
+
+        .section-subtitle {
+            font-size: 0.96rem;
+            color: var(--color-text-muted);
+            font-weight: 300;
+        }
+
+        /* Barre d'outils du catalogue (Filtres + Recherche & Tri) */
+        .catalog-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            margin-bottom: 2.75rem;
+        }
+
+        .category-pills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.65rem;
+        }
+
+        .filter-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.62rem 1.35rem;
+            border-radius: var(--radius-full);
+            font-size: 0.85rem;
+            font-weight: 500;
+            background-color: var(--color-white);
+            color: var(--color-text);
+            border: 1px solid var(--color-border);
+            transition: var(--transition-smooth);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--color-sage);
+            color: var(--color-sage);
+        }
+
+        .filter-btn.active {
+            background-color: var(--color-sage);
+            color: var(--color-ivory);
+            border-color: var(--color-sage);
+            box-shadow: 0 4px 12px rgba(44, 76, 59, 0.2);
+        }
+
+        .filter-count {
+            font-size: 0.72rem;
+            padding: 0.1rem 0.48rem;
+            border-radius: var(--radius-full);
+            background-color: rgba(44, 76, 59, 0.1);
+            color: var(--color-sage);
+            font-weight: 600;
+        }
+
+        .filter-btn.active .filter-count {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: var(--color-gold-light);
+        }
+
+        .search-sort-bar {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            max-width: 680px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 640px) {
+            .search-sort-bar {
+                flex-direction: row;
+            }
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-text-muted);
+            font-size: 1.1rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.72rem 1rem 0.72rem 2.65rem;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--color-border);
+            background-color: var(--color-white);
+            font-family: inherit;
+            font-size: 0.88rem;
+            color: var(--color-text);
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--color-sage);
+            box-shadow: 0 0 0 3px rgba(44, 76, 59, 0.08);
+        }
+
+        .sort-select {
+            padding: 0.72rem 1.25rem;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--color-border);
+            background-color: var(--color-white);
+            font-family: inherit;
+            font-size: 0.86rem;
+            color: var(--color-text);
+            cursor: pointer;
+        }
+
+        .sort-select:focus {
+            outline: none;
+            border-color: var(--color-sage);
+        }
+
+        /* Grille des produits */
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.75rem;
+        }
+
+        @media (min-width: 580px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1.85rem;
+            }
+        }
+
+        .product-card {
+            background-color: var(--color-white);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-smooth);
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(197, 160, 89, 0.55);
+        }
+
+        /* Cadre image adapté aux packagings produits (object-fit: contain sur fond soigné) */
+        .product-media {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            background: linear-gradient(145deg, var(--color-white) 0%, var(--color-product-bg) 100%);
+            border-bottom: 1px solid var(--color-border);
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .product-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: var(--radius-sm);
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .product-card:hover .product-media img {
+            transform: scale(1.06);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 0.85rem;
+            left: 0.85rem;
+            z-index: 2;
+            background-color: rgba(250, 248, 245, 0.96);
+            color: var(--color-sage);
+            border: 1px solid rgba(197, 160, 89, 0.45);
+            padding: 0.26rem 0.72rem;
+            border-radius: var(--radius-full);
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .product-quick-view {
+            position: absolute;
+            bottom: 0.85rem;
+            right: 0.85rem;
+            z-index: 2;
+            padding: 0.42rem 0.8rem;
+            border-radius: var(--radius-full);
+            background-color: rgba(255, 255, 255, 0.96);
+            border: 1px solid var(--color-border);
+            color: var(--color-sage);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            opacity: 0.92;
+            transition: var(--transition-smooth);
+        }
+
+        .product-card:hover .product-quick-view {
+            opacity: 1;
+            background-color: var(--color-sage);
+            color: var(--color-white);
+            border-color: var(--color-sage);
+        }
+
+        .product-body {
+            padding: 1.3rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .product-cat {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--color-gold-dark);
+            font-weight: 600;
+        }
+
+        .product-name {
+            font-family: var(--font-serif);
+            font-size: 1.28rem;
+            font-weight: 600;
+            color: var(--color-sage);
+            line-height: 1.25;
+            margin: 0.3rem 0 0.45rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .product-name:hover {
+            color: var(--color-gold-dark);
+        }
+
+        .product-short-desc {
+            font-size: 0.82rem;
+            color: var(--color-text-muted);
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-footer {
+            padding-top: 0.9rem;
+            border-top: 1px solid var(--color-border);
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .product-price-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+        }
+
+        .product-price {
+            font-family: var(--font-serif);
+            font-size: 1.38rem;
+            font-weight: 700;
+            color: var(--color-text);
+        }
+
+        .product-volume {
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+        }
+
+        .product-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .btn-add-cart {
+            width: 100%;
+            padding: 0.68rem 1rem;
+            border-radius: var(--radius-sm);
+            background-color: var(--color-sage);
+            color: var(--color-ivory);
+            font-size: 0.82rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            transition: background-color 0.25s, transform 0.15s;
+        }
+
+        .btn-add-cart:hover {
+            background-color: var(--color-sage-dark);
+        }
+
+        .btn-add-cart:active {
+            transform: scale(0.98);
+        }
+
+        .btn-add-cart i {
+            color: var(--color-gold-light);
+            font-size: 1rem;
+        }
+
+        .btn-wa-direct {
+            width: 100%;
+            padding: 0.62rem 1rem;
+            border-radius: var(--radius-sm);
+            background-color: rgba(37, 211, 102, 0.08);
+            border: 1px solid rgba(37, 211, 102, 0.35);
+            color: var(--color-sage-dark);
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            transition: all 0.25s;
+        }
+
+        .btn-wa-direct i {
+            color: var(--color-whatsapp);
+            font-size: 1.05rem;
+        }
+
+        .btn-wa-direct:hover {
+            background-color: var(--color-whatsapp);
+            color: var(--color-white);
+            border-color: var(--color-whatsapp);
+        }
+
+        .btn-wa-direct:hover i {
+            color: var(--color-white);
+        }
+
+        .empty-search-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3.5rem 1rem;
+            background-color: var(--color-white);
+            border-radius: var(--radius-lg);
+            border: 1px dashed var(--color-border);
+        }
+
+        /* =========================================================
+           8. SECTION HISTOIRE & RITUELS BOTANIQUES
+           ========================================================= */
+        .rituals-section {
+            padding: 2rem 0 5.5rem;
+        }
+
+        .ritual-banner {
+            background-color: var(--color-sage);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 960px) {
+            .ritual-banner {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .ritual-image {
+            position: relative;
+            width: 100%;
+            min-width: 0;
+            height: 300px;
+            background-color: var(--color-sage-dark);
+            overflow: hidden;
+        }
+
+        @media (min-width: 960px) {
+            .ritual-image {
+                min-height: 380px;
+                height: 100%;
+            }
+        }
+
+        .ritual-image .carousel-track {
+            position: absolute;
+            inset: 0;
+        }
+
+        .ritual-image .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.9s ease;
+        }
+
+        .ritual-image:hover .carousel-slide img {
+            transform: scale(1.03);
+        }
+
+        .ritual-scrim {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            background: linear-gradient(180deg,
+                    rgba(16, 28, 22, 0.36) 0%,
+                    rgba(16, 28, 22, 0.54) 55%,
+                    rgba(16, 28, 22, 0.72) 100%);
+        }
+
+        .ritual-overlay-brand {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 1.25rem 3rem;
+            text-align: center;
+        }
+
+        .ritual-overlay-text {
+            font-family: var(--font-serif);
+            font-size: clamp(1.9rem, 5.5vw, 3.2rem);
+            font-weight: 600;
+            color: var(--color-white);
+            letter-spacing: 0.03em;
+            line-height: 1.1;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+        }
+
+        .ritual-overlay-text::after {
+            content: '';
+            display: block;
+            width: 56px;
+            height: 2px;
+            margin: 0.65rem auto 0;
+            background-color: var(--color-gold-light);
+            border-radius: var(--radius-full);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+        }
+
+        .ritual-image .carousel-controls {
+            z-index: 4;
+        }
+
+        .ritual-image .carousel-markers {
+            position: absolute;
+            bottom: 0.9rem;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-top: 0;
+            z-index: 4;
+        }
+
+        .ritual-image .carousel-markers button::before {
+            background-color: rgba(255, 255, 255, 0.45);
+            border-color: rgba(255, 255, 255, 0.75);
+        }
+
+        .ritual-image .carousel-markers button:hover::before {
+            background-color: rgba(255, 255, 255, 0.75);
+        }
+
+        .ritual-image .carousel-markers button[aria-current="true"]::before {
+            background-color: var(--color-white);
+            border-color: var(--color-gold-light);
+        }
+
+        .ritual-image .carousel-markers button:focus-visible {
+            outline-color: var(--color-white);
+        }
+
+        .ritual-content {
+            padding: 2.5rem 1.75rem;
+            color: var(--color-ivory);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 1.35rem;
+        }
+
+        @media (min-width: 768px) {
+            .ritual-content {
+                padding: 3.5rem 3.5rem;
+            }
+        }
+
+        .ritual-tag {
+            display: inline-block;
+            align-self: flex-start;
+            background-color: rgba(255, 255, 255, 0.12);
+            color: var(--color-gold-light);
+            padding: 0.4rem 1rem;
+            border-radius: var(--radius-full);
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+        }
+
+        .ritual-title {
+            font-family: var(--font-serif);
+            font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+            font-weight: 600;
+            line-height: 1.15;
+        }
+
+        .ritual-text {
+            font-size: 0.96rem;
+            color: rgba(250, 248, 245, 0.84);
+            font-weight: 300;
+            line-height: 1.75;
+        }
+
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            align-self: flex-start;
+            background-color: var(--color-gold);
+            color: var(--color-white);
+            padding: 0.95rem 1.85rem;
+            border-radius: var(--radius-full);
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+            transition: var(--transition-smooth);
+        }
+
+        .btn-gold:hover {
+            background-color: var(--color-gold-dark);
+            transform: translateY(-2px);
+        }
+
+        /* =========================================================
+           9. SECTION TÉMOIGNAGES CLIENTES
+           ========================================================= */
+        .testimonials-section {
+            padding: 4.5rem 0;
+            background-color: var(--color-ivory-dark);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.75rem;
+        }
+
+        @media (min-width: 820px) {
+            .testimonials-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .testimonial-card {
+            background-color: var(--color-ivory);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.25rem;
+        }
+
+        .stars {
+            color: var(--color-gold);
+            font-size: 1.05rem;
+            display: flex;
+            gap: 0.2rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .testimonial-quote {
+            font-size: 0.92rem;
+            color: var(--color-text);
+            font-style: italic;
+            line-height: 1.7;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .author-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: var(--color-sage);
+            color: var(--color-gold-light);
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .author-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--color-sage);
+        }
+
+        .author-location {
+            font-size: 0.76rem;
+            color: var(--color-text-muted);
+        }
+
+        /* =========================================================
+           10. PIED DE PAGE (FOOTER)
+           ========================================================= */
+        .footer {
+            background-color: var(--color-sage-dark);
+            color: var(--color-ivory);
+            padding: 4.5rem 0 2.5rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1.3fr 0.8fr 1fr;
+                gap: 3rem;
+            }
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand-icon {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background-color: var(--color-sage-dark);
+            border: 2px solid rgba(197, 160, 89, 0.55);
+            overflow: hidden;
+            isolation: isolate;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-brand-name {
+            font-family: var(--font-serif);
+            font-size: 1.55rem;
+            font-weight: 600;
+        }
+
+        .footer-desc {
+            font-size: 0.88rem;
+            color: rgba(250, 248, 245, 0.72);
+            font-weight: 300;
+            max-width: 360px;
+            line-height: 1.7;
+        }
+
+        .footer-heading {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            color: var(--color-gold-light);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            font-size: 0.88rem;
+            color: rgba(250, 248, 245, 0.8);
+        }
+
+        .footer-links a:hover {
+            color: var(--color-gold-light);
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-size: 0.88rem;
+            color: rgba(250, 248, 245, 0.85);
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            color: rgba(250, 248, 245, 0.58);
+            text-align: center;
+        }
+
+        @media (min-width: 640px) {
+            .footer-bottom {
+                flex-direction: row;
+                text-align: left;
+            }
+        }
+
+        /* =========================================================
+           11. BOUTON FLOTTANT WHATSAPP & TOAST
+           ========================================================= */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            z-index: 35;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            background-color: var(--color-whatsapp);
+            color: var(--color-white);
+            padding: 0.85rem 1.3rem;
+            border-radius: var(--radius-full);
+            box-shadow: 0 10px 28px rgba(37, 211, 102, 0.38);
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+        }
+
+        .floating-whatsapp:hover {
+            background-color: var(--color-whatsapp-dark);
+            transform: translateY(-3px) scale(1.03);
+        }
+
+        .floating-whatsapp i {
+            font-size: 1.65rem;
+        }
+
+        .floating-wa-text {
+            display: none;
+        }
+
+        @media (min-width: 600px) {
+            .floating-wa-text {
+                display: inline;
+            }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 5.5rem;
+            right: 1.5rem;
+            z-index: 60;
+            background-color: var(--color-sage);
+            color: var(--color-ivory);
+            border: 1px solid rgba(197, 160, 89, 0.45);
+            padding: 0.85rem 1.25rem;
+            border-radius: var(--radius-md);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-size: 0.86rem;
+            font-weight: 500;
+            opacity: 0;
+            transform: translateY(20px);
+            pointer-events: none;
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast i {
+            color: var(--color-gold-light);
+            font-size: 1.25rem;
+        }
+
+        /* =========================================================
+           12. MODALE DÉTAIL PRODUIT
+           ========================================================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background-color: rgba(30, 53, 41, 0.55);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-dialog {
+            background-color: var(--color-ivory);
+            border-radius: var(--radius-lg);
+            max-width: 780px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            z-index: 10;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.95);
+            color: var(--color-text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            transition: background-color 0.2s;
+        }
+
+        .modal-close:hover {
+            background-color: var(--color-sage);
+            color: var(--color-white);
+        }
+
+        .modal-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 700px) {
+            .modal-grid {
+                grid-template-columns: 1fr 1.15fr;
+            }
+        }
+
+        .modal-image-col {
+            background: linear-gradient(145deg, var(--color-white) 0%, var(--color-product-bg) 100%);
+            padding: 1.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 280px;
+        }
+
+        .modal-image-col img {
+            width: 100%;
+            max-height: 340px;
+            object-fit: contain;
+            border-radius: var(--radius-md);
+        }
+
+        .modal-info-col {
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.25rem;
+        }
+
+        @media (min-width: 700px) {
+            .modal-info-col {
+                padding: 2.25rem;
+            }
+        }
+
+        .modal-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-badge {
+            background-color: var(--color-sage-muted);
+            color: var(--color-sage);
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        .modal-title {
+            font-family: var(--font-serif);
+            font-size: 1.85rem;
+            font-weight: 600;
+            color: var(--color-sage);
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-price {
+            font-family: var(--font-serif);
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--color-text);
+            margin-bottom: 1rem;
+        }
+
+        .modal-price span {
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 400;
+            color: var(--color-text-muted);
+        }
+
+        .modal-section-block {
+            margin-bottom: 0.85rem;
+        }
+
+        .modal-section-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--color-gold-dark);
+            margin-bottom: 0.2rem;
+        }
+
+        .modal-section-text {
+            font-size: 0.86rem;
+            color: var(--color-text-muted);
+            line-height: 1.6;
+        }
+
+        .modal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        /* =========================================================
+           13. PANIER COULISSANT (CART DRAWER)
+           ========================================================= */
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 55;
+            display: none;
+        }
+
+        .cart-overlay.open {
+            display: block;
+        }
+
+        .cart-backdrop {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(30, 53, 41, 0.5);
+            backdrop-filter: blur(4px);
+        }
+
+        .cart-panel {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 100%;
+            max-width: 440px;
+            background-color: var(--color-ivory);
+            box-shadow: -10px 0 40px rgba(0, 0, 0, 0.18);
+            display: flex;
+            flex-direction: column;
+            animation: slideInRight 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+            }
+
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        .cart-header {
+            padding: 1.25rem 1.5rem;
+            background-color: var(--color-white);
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .cart-header-title {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-family: var(--font-serif);
+            font-size: 1.55rem;
+            font-weight: 600;
+            color: var(--color-sage);
+        }
+
+        .cart-items-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .cart-item-card {
+            background-color: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            padding: 0.85rem;
+            display: flex;
+            gap: 0.9rem;
+        }
+
+        .cart-item-img {
+            width: 74px;
+            height: 74px;
+            padding: 4px;
+            border-radius: 10px;
+            object-fit: contain;
+            flex-shrink: 0;
+            background-color: var(--color-product-bg);
+            border: 1px solid var(--color-border);
+        }
+
+        .cart-item-details {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .cart-item-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .cart-item-name {
+            font-family: var(--font-serif);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--color-sage);
+            line-height: 1.2;
+        }
+
+        .cart-remove-btn {
+            color: var(--color-text-muted);
+            font-size: 1rem;
+            padding: 2px;
+            transition: color 0.2s;
+        }
+
+        .cart-remove-btn:hover {
+            color: #c53030;
+        }
+
+        .cart-item-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+        }
+
+        .cart-item-price {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .qty-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--color-ivory);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-full);
+            padding: 0.18rem 0.45rem;
+        }
+
+        .qty-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--color-sage);
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .qty-btn:hover {
+            background-color: var(--color-sage);
+            color: var(--color-white);
+        }
+
+        .qty-value {
+            font-size: 0.8rem;
+            font-weight: 600;
+            min-width: 16px;
+            text-align: center;
+        }
+
+        .cart-empty {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem 1rem;
+            gap: 1rem;
+        }
+
+        .cart-empty-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background-color: var(--color-sage-muted);
+            color: var(--color-sage);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.85rem;
+        }
+
+        .cart-footer {
+            background-color: var(--color-white);
+            border-top: 1px solid var(--color-border);
+            padding: 1.25rem 1.5rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+        }
+
+        .cart-footer.hidden {
+            display: none;
+        }
+
+        .cart-summary {
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.84rem;
+            color: var(--color-text-muted);
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-top: 0.35rem;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .summary-total-amount {
+            font-family: var(--font-serif);
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--color-sage);
+        }
+
+        .checkout-fields {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .field-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 0.25rem;
+        }
+
+        .field-input {
+            width: 100%;
+            padding: 0.6rem 0.85rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--color-border);
+            background-color: var(--color-ivory);
+            font-family: inherit;
+            font-size: 0.85rem;
+            color: var(--color-text);
+        }
+
+        .field-input:focus {
+            outline: none;
+            border-color: var(--color-sage);
+            background-color: var(--color-white);
+        }
+
+        .form-error-msg {
+            display: none;
+            font-size: 0.76rem;
+            color: #c53030;
+            font-weight: 500;
+        }
+
+        .form-error-msg.visible {
+            display: block;
+        }
+
+        .btn-checkout-wa {
+            width: 100%;
+            padding: 0.9rem 1.25rem;
+            border-radius: var(--radius-full);
+            background-color: var(--color-whatsapp);
+            color: var(--color-white);
+            font-size: 0.92rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            box-shadow: 0 8px 22px rgba(37, 211, 102, 0.32);
+            transition: var(--transition-smooth);
+        }
+
+        .btn-checkout-wa:hover {
+            background-color: var(--color-whatsapp-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-checkout-wa i {
+            font-size: 1.3rem;
+        }
+
+
+
+
+
+        /* =========================================================
+   GALERIE VISUELLE 3x3 — EFFET SURVOL NOIR & TEXTE BLANC
+   ========================================================= */
+        .showcase-3x3-section {
+            padding: 4.5rem 0 5.5rem;
+            background-color: var(--color-ivory-dark);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .grid-3x3 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        @media (min-width: 600px) {
+            .grid-3x3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 900px) {
+            .grid-3x3 {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.5rem;
+            }
+        }
+
+        .tile-3x3 {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background-color: var(--color-product-bg);
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-card);
+        }
+
+        .tile-3x3 img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .tile-3x3:hover img {
+            transform: scale(1.07);
+        }
+
+        .tile-hover-caption {
+            position: absolute;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.78);
+            color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1.35rem;
+            opacity: 0;
+            transition: opacity 0.32s ease;
+        }
+
+        .tile-3x3:hover .tile-hover-caption,
+        .tile-3x3:focus-within .tile-hover-caption {
+            opacity: 1;
+        }
+
+        .tile-hover-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--color-gold-light);
+            margin-bottom: 0.45rem;
+            font-weight: 600;
+        }
+
+        .tile-hover-text {
+            font-family: var(--font-serif);
+            font-size: 1.28rem;
+            font-weight: 500;
+            line-height: 1.35;
+            color: #FFFFFF;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Bannière supérieure d'annonce -->
+    <div class="announcement-bar">
+        <span>✨ Produits 100% Authentiques • Livraison rapide à Abidjan &amp; partout en Côte d'Ivoire au </span>
+        <a href="https://wa.me/2250545287079" target="_blank" rel="noopener">+225 05.45.28.70.79</a>
+    </div>
+
+
+
+    <!-- Barre de Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="container navbar-inner">
+            <!-- Bouton Menu Mobile -->
+            <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Ouvrir le menu"
+                aria-expanded="false" aria-controls="mobile-nav">
+                <span class="hamburger-lines" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+            </button>
+
+            <!-- Logo de la Boutique -->
+            <a href="#accueil" class="brand-logo">
+                <div class="brand-icon">
+                    <img src="IMGSANTEBN/imglogo.jpeg" alt="" width="853" height="1280">
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">Boutique Santé</span>
+                    <span class="brand-subtitle">&amp; Bien Être</span>
+                </div>
+            </a>
+            <!-- Liens Desktop -->
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link"><i class="ph ph-arrow-left"></i> Retour Accueil</a>
+                <a href="nouvelle-collection.html" class="nav-link">Nouvelle Collection</a>
+            </nav>
+
+            <!-- Bouton Panier -->
+            <div class="nav-actions">
+                <button class="cart-trigger" onclick="toggleCart()" aria-label="Ouvrir le panier">
+                    <i class="ph ph-shopping-bag"></i>
+                    <span class="cart-trigger-label">Mon Panier</span>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Déroulant -->
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Navigation mobile" hidden>
+            <a href="index.html" class="nav-link"><i class="ph ph-arrow-left"></i> Retour Accueil</a>
+            <a href="nouvelle-collection.html" class="nav-link">Nouvelle Collection</a>
+        </nav>
+    </header>
+
+    <!-- =========================================================
+         1. SECTION HERO — NOUVELLE COLLECTION
+         ========================================================= -->
+    <section class="collection-hero">
+        <div class="hero-blob-1"></div>
+        <div class="hero-blob-2"></div>
+
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Fil d'Ariane">
+                <a href="index.html">Accueil</a>
+                <i class="ph ph-caret-right"></i>
+                <span>Nouvelle Collection</span>
+            </nav>
+
+            <div class="hero-grid">
+                <!-- Colonne Texte -->
+                <div class="hero-content reveal reveal-left">
+                    <div class="hero-pill">
+                        <i class="ph-fill ph-sparkle"></i>
+                        <span>Édition Sélectionnée • Nouveautés</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        La <em>Nouvelle Collection</em> soins &amp; vitalité
+                    </h1>
+
+                    <p class="hero-description">
+                        Explorez en avant-première nos dernières références Longrich : soins corporels satinés,
+                        élixirs de vitalité et rituels d'hygiène naturelle sélectionnés pour révéler votre éclat au
+                        quotidien.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#galerie-collection" class="btn-primary">
+                            <span>Explorer la galerie</span>
+                            <i class="ph ph-arrow-down"></i>
+                        </a>
+                        <a href="https://wa.me/2250545287079?text=Bonjour%20Boutique%20Sant%C3%A9%20et%20Bien%20%C3%8Atre%2C%20je%20souhaite%20des%20informations%20sur%20la%20Nouvelle%20Collection."
+                            target="_blank" rel="noopener" class="btn-secondary">
+                            <i class="ph-fill ph-whatsapp-logo"></i>
+                            <span>Conseil WhatsApp</span>
+                        </a>
+                    </div>
+
+                    <div class="hero-highlights">
+                        <div>
+                            <div class="stat-value">Nouveau</div>
+                            <div class="stat-label">Arrivage Authentique</div>
+                        </div>
+                        <div>
+                            <div class="stat-value">24h</div>
+                            <div class="stat-label">Expédition Rapide</div>
+                        </div>
+                        <div>
+                            <div class="stat-value">100%</div>
+                            <div class="stat-label">Qualité Certifiée</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Colonne Visuelle : Mosaïque de la Nouvelle Collection -->
+                <div class="hero-collage reveal reveal-right delay-200">
+                    <div class="collage-main">
+                        <span class="collage-badge">Nouveauté</span>
+                        <img src="IMGSANTEBN/imgBackground1.jpeg" alt="Soin corps et gel douche Nouvelle Collection"
+                            fetchpriority="high">
+                        <div class="collage-caption">
+                            <div class="collage-caption-title">Rituels Éclat &amp; Douceur</div>
+                            <div class="collage-caption-sub">Soins du corps &amp; hydratation intense</div>
+                        </div>
+                    </div>
+
+                    <div class="collage-stack">
+                        <div class="collage-sub-card">
+                            <img src="IMGSANTEBN/imgBackground2.jpeg" alt="Classy Style Pi Water">
+                            <div class="collage-sub-label">Hydratation &amp; Pureté</div>
+                        </div>
+                        <div class="collage-sub-card">
+                            <img src="IMGSANTEBN/imgBackground3.jpeg" alt="Shenxing Sea Buckthorn">
+                            <div class="collage-sub-label">Vitalité &amp; Énergie</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         2. SECTION GALERIE — NOUVELLE COLLECTION
+         ========================================================= -->
+    <section id="galerie-collection" class="gallery-section">
+        <div class="container">
+            <div class="section-header reveal reveal-up">
+                <span class="section-eyebrow">Galerie Exclusive</span>
+                <h2 class="section-title">Les pièces phares de la collection</h2>
+                <p class="section-subtitle">
+                    Cliquez sur une création pour l'observer en détail ou commandez directement votre sélection en un
+                    clic sur WhatsApp.
+                </p>
+            </div>
+
+            <!-- Filtres par univers -->
+            <div class="gallery-filters reveal reveal-up delay-100" role="tablist" aria-label="Filtrer la galerie">
+                <button type="button" class="filter-btn active" data-filter="all">Tout voir</button>
+                <button type="button" class="filter-btn" data-filter="Soins du Corps">Soins du Corps</button>
+                <button type="button" class="filter-btn" data-filter="Compléments & Vitalité">Compléments &amp;
+                    Vitalité</button>
+                <button type="button" class="filter-btn" data-filter="Hygiène & Bien-Être">Hygiène &amp;
+                    Bien-Être</button>
+            </div>
+
+            <!-- Grille Galerie -->
+            <div class="gallery-grid" id="gallery-grid"></div>
+        </div>
+    </section>
+
+
+    <!-- =========================================================
+         SECTION GALERIE 3x3 — L'ESPRIT DE LA BOUTIQUE
+         ========================================================= -->
+    <section class="showcase-3x3-section" aria-label="Galerie 3 par 3 de la boutique">
+        <div class="container">
+            <div class="section-header reveal reveal-up">
+                <span class="section-eyebrow">Signature Boutique Santé &amp; Bien Être</span>
+                <h2 class="section-title">L'exigence du naturel au quotidien</h2>
+                <p class="section-subtitle">
+                    Passez le curseur sur chaque visuel pour découvrir ce qui fait l'identité de notre boutique.
+                </p>
+            </div>
+
+            <div class="grid-3x3 reveal reveal-up delay-100">
+                <div class="tile-3x3" tabindex="0">
+                    <img src="IMGSANTEBN/imgGAL1.jpeg" alt="Soins cosmétiques Boutique Santé et Bien Être">
+                    <div class="tile-hover-caption">
+                        <span class="tile-hover-label">Cosmétique d'exception</span>
+                        <p class="tile-hover-text">Boutique Santé et Bien Être : des soins pensés pour sublimer chaque
+                            type de peau.</p>
+                    </div>
+                </div>
+
+                <div class="tile-3x3" tabindex="0">
+                    <img src="IMGSANTEBN/imgGAL2.jpeg" alt="Vitalité et nutrition Longrich">
+                    <div class="tile-hover-caption">
+                        <span class="tile-hover-label">Vitalité &amp; Équilibre</span>
+                        <p class="tile-hover-text">Des formules nutritionnelles authentiques pour soutenir votre énergie
+                            jour après jour.</p>
+                    </div>
+                </div>
+
+                <div class="tile-3x3" tabindex="0">
+                    <img src="IMGSANTEBN/imgGAL3.jpeg" alt="Bien-être et pureté au quotidien">
+                    <div class="tile-hover-caption">
+                        <span class="tile-hover-label">Pureté &amp; Hydratation</span>
+                        <p class="tile-hover-text">Une approche saine et raffinée du bien-être accessible en quelques
+                            clics.</p>
+                    </div>
+                </div>
+
+                <div class="tile-3x3" tabindex="0">
+                    <img src="IMGSANTEBN/imgGAL4.jpeg" alt="Rituels de douche et fraîcheur">
+                    <div class="tile-hover-caption">
+                        <span class="tile-hover-label">Rituels Sensoriels</span>
+                        <p class="tile-hover-text">Transformez chaque douche en parenthèse apaisante et parfumée.</p>
+                    </div>
+                </div>
+
+                <div class="tile-3x3" tabindex="0">
+                    <img src="IMGSANTEBN/imgGAL5.jpeg" alt="Hygiène naturelle et douceur">
+                    <div class="tile-hover-caption">
+                        <span class="tile-hover-label">Hygiène Purifiante</span>
+                        <p class="tile-hover-text">Des essentiels d'hygiène respectueux de l'équilibre naturel de
+                            l'épiderme.</p>
+                    </div>
+                </div>
+
+                <div class="tile-3x3" tabindex="0">
+                    <img src="IMGSANTEBN/imgGAL6.jpeg" alt="Compléments Longrich sélectionnés">
+                    <div class="tile-hover-caption">
+                        <span class="tile-hover-label">Sélection Rigoureuse</span>
+                        <p class="tile-hover-text">100 % de références originales Longrich choisies pour leur
+                            efficacité.</p>
+                    </div>
+                </div>
+
+                <div class="tile-3x3" tabindex="0">
+                    <img src="IMGSANTEBN/imgGAL7.jpeg" alt="Santé digestive et bien-être intérieur">
+                    <div class="tile-hover-caption">
+                        <span class="tile-hover-label">Harmonie Intérieure</span>
+                        <p class="tile-hover-text">La beauté extérieure commence par une santé intérieure préservée.</p>
+                    </div>
+                </div>
+
+                <div class="tile-3x3" tabindex="0">
+                    <img src="IMGSANTEBN/imgGAL8.jpeg" alt="Soins réparateurs et confort">
+                    <div class="tile-hover-caption">
+                        <span class="tile-hover-label">Douceur &amp; Réparation</span>
+                        <p class="tile-hover-text">Des textures réconfortantes pour apaiser et protéger votre peau au
+                            quotidien.</p>
+                    </div>
+                </div>
+
+                <div class="tile-3x3" tabindex="0">
+                    <img src="IMGSANTEBN/imgGAL9.jpeg" alt="Accompagnement et commande directe">
+                    <div class="tile-hover-caption">
+                        <span class="tile-hover-label">Service de Proximité</span>
+                        <p class="tile-hover-text">Un accompagnement attentif et une commande simple sur WhatsApp en
+                            FCFA.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modale Aperçu Détaillé (Lightbox) -->
+    <div class="modal-backdrop" id="gallery-modal" aria-hidden="true">
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button type="button" class="modal-close" onclick="closeGalleryModal()" aria-label="Fermer l'aperçu">
+                <i class="ph ph-x"></i>
+            </button>
+            <div class="modal-grid" id="modal-content"></div>
+        </div>
+    </div>
+
+    <!-- Tiroir Panier -->
+    <div class="cart-drawer-backdrop" id="cart-backdrop" onclick="toggleCart()"></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Votre panier">
+        <div class="cart-drawer-header">
+            <h3 class="cart-drawer-title">Mon Panier</h3>
+            <button type="button" onclick="toggleCart()" aria-label="Fermer le panier">
+                <i class="ph ph-x" style="font-size: 1.3rem; color: var(--color-sage);"></i>
+            </button>
+        </div>
+        <div class="cart-items-list" id="cart-items-list"></div>
+        <div class="cart-drawer-footer">
+            <div class="cart-total-row">
+                <span>Total estimé</span>
+                <span id="cart-total">0 FCFA</span>
+            </div>
+            <button type="button" class="btn-wa-direct" onclick="checkoutWhatsApp()">
+                <i class="ph-fill ph-whatsapp-logo"></i>
+                <span>Valider ma commande sur WhatsApp</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Pied de Page -->
+
+
+    <!-- Pied de Page (Footer) -->
+    <footer class="footer reveal reveal-up">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">
+                        <div class="footer-brand-icon">
+                            <img src="IMGSANTEBN/imglogo.jpeg" alt="" width="853" height="1280">
+                        </div>
+                        <span class="footer-brand-name">Boutique Santé et Bien Être</span>
+                    </div>
+                    <p class="footer-desc">
+                        Votre espace dédié aux soins cosmétiques, à l'hygiène corporelle et aux compléments de vitalité
+                        Longrich. Des produits authentiques pour prendre soin de vous au quotidien.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#catalogue">Catalogue des Produits</a></li>
+                        <li><a href="#rituels">Conseils &amp; Rituels</a></li>
+                        <li><a href="#temoignages">Avis Clients</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Commandes &amp; Contact</h4>
+                    <div class="footer-contact-item">
+                        <i class="ph-fill ph-map-pin" style="color: var(--color-gold);"></i>
+                        <span>Abidjan, Lieu : Angré Star 9b non loin de la gendarmerie d'angré.</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="ph-fill ph-whatsapp-logo"
+                            style="color: var(--color-whatsapp); font-size: 1.15rem;"></i>
+                        <a href="https://wa.me/2250545287079" target="_blank" rel="noopener"
+                            style="font-weight: 600;">+225 05.45.28.70.79</a>
+                    </div>
+                    <p style="font-size: 0.78rem; color: rgba(250,248,245,0.6);">
+                        Service client disponible du Lundi au Samedi, de 08h00 à 20h00.
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Boutique Santé et Bien Être. Tous droits réservés.</p>
+                <p>Commandes directes via WhatsApp : +225 05.45.28.70.79</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <div class="toast" id="toast">Produit ajouté au panier</div>
+
+    <!-- =========================================================
+         JAVASCRIPT — GALERIE, PANIER & WHATSAPP
+         ========================================================= -->
+    <script>
+        const WHATSAPP_NUMBER = "2250545287079";
+
+        // Sélection des produits mis en avant dans la Nouvelle Collection
+        const collectionItems = [
+            {
+                id: 1,
+                name: "Longrich Snake Oil Gel #1",
+                category: "Soins du Corps",
+                price: 4500,
+                badge: "Snake Oil Gel",
+                volume: "80 ml",
+                shortDesc: "Gel multi-action Longrich hydratant et réparateur pour nourrir, apaiser et protéger la peau.",
+                fullDesc: "Le Longrich Snake Oil Gel #1 (80 ml) est un soin multi-action formulé pour hydrater intensément, réparer et adoucir la peau. Sa texture gel légère pénètre rapidement sans laisser de film gras, aidant à apaiser les zones sèches ou irritées et à restaurer la souplesse cutanée.",
+                ingredients: "Extrait d'huile de serpent purifiée, agents hydratants et apaisants. Vérifier la liste complète des ingrédients sur le flacon.",
+                usage: "Appliquer une petite quantité sur une peau propre et sèche, puis masser délicatement jusqu'à absorption complète. À utiliser matin et soir ou selon les besoins.",
+                image: "IMGSANTEBN/imgPP.jpeg"
+            },
+            {
+                id: 2,
+                name: "Longrich Rejuvenating Body Lotion",
+                category: "Soins du Corps",
+                price: 5000,
+                badge: "Body Lotion",
+                volume: "165 ml",
+                shortDesc: "Lait corporel rajeunissant au collagène de serpent et aux extraits de céréales pour hydrater et adoucir la peau.",
+                fullDesc: "Le Longrich Rejuvenating Body Lotion (165 ml) est un soin corporel nourrissant formulé à base de collagène de serpent (Snake Collagen) et d'extraits de céréales. Il hydrate intensément, adoucit l'épiderme et aide à préserver l'élasticité et l'éclat naturel de la peau au quotidien.",
+                ingredients: "Collagène de serpent (Snake Collagen), extraits de céréales et agents hydratants. Vérifier la liste complète des ingrédients sur le flacon ou la boîte.",
+                usage: "Appliquer généreusement sur l'ensemble du corps après la douche ou le bain, puis masser délicatement jusqu'à absorption complète. À utiliser quotidiennement.",
+                image: "IMGSANTEBN/imgPP1.jpeg"
+            },
+            {
+                id: 3,
+                name: "Longrich Multi-Action Floral Water",
+                category: "Hygiène & Bien-Être",
+                price: 2000,
+                badge: "Floral Water",
+                volume: "60 ml (2.03 fl. oz.)",
+                shortDesc: "Eau florale multi-action rafraîchissante qui apaise les démangeaisons, les piqûres d'insectes et les rougeurs dues à la chaleur.",
+                fullDesc: "Le spray Longrich Multi-Action Floral Water (60 ml) est une lotion rafraîchissante formulée à base d'extraits de vésicule biliaire de serpent (Snake Gallbladder) et de bornéol. Idéal à emporter partout, il procure un soulagement immédiat contre les piqûres d'insectes, les démangeaisons et les éruptions cutanées liées à la chaleur tout en laissant un parfum frais et agréable.",
+                ingredients: "Extraits de vésicule biliaire de serpent (Snake Gallbladder), bornéol (Borneo Borneol) et essences florales rafraîchissantes. Vérifier la liste complète des ingrédients sur le flacon.",
+                usage: "Usage externe uniquement. Vaporiser directement sur la peau propre à quelques centimètres des zones concernées (piqûres, démangeaisons, chaleur) ou pour se rafraîchir. Éviter le contact avec les yeux et les muqueuses.",
+                image: "IMGSANTEBN/imgPP3.jpeg"
+            },
+            {
+                id: 4,
+                name: "Longrich Vitamin C Chewable Tablet (Orange Flavour)",
+                category: "Compléments & Vitalité",
+                price: 12000,
+                badge: "Vitamin C",
+                volume: "72 g (1,2 g x 60 comprimés)",
+                shortDesc: "Comprimés à croquer de vitamine C goût orange pour renforcer l'immunité et apporter un regain d'énergie quotidien.",
+                fullDesc: "Les comprimés à croquer Longrich Vitamin C (saveur orange) sont un complément alimentaire conçu pour combler les besoins quotidiens en vitamine C. Pratiques et agréables à consommer, ils contribuent au bon fonctionnement du système immunitaire, réduisent la fatigue et protègent les cellules contre le stress oxydatif.",
+                ingredients: "Vitamine C (acide ascorbique), arôme naturel d'orange et excipients de compression. Vérifier la composition exacte et les allergènes sur le flacon.",
+                usage: "Croquer ou laisser fondre en bouche 1 à 2 comprimés par jour selon les recommandations figurant sur le flacon. Ne pas dépasser la dose journalière recommandée.",
+                image: "IMGSANTEBN/imgPP4.jpeg"
+            },
+            {
+                id: 5,
+                name: "Longrich Leopower Capsules",
+                category: "Compléments & Vitalité",
+                price: 25000,
+                badge: "Leopower",
+                volume: "64 g (0,4 g x 160 gélules)",
+                shortDesc: "Complément alimentaire Longrich conçu pour renforcer le système immunitaire et protéger le foie.",
+                fullDesc: "Les gélules Longrich Leopower (Immune Booster and Liver Protection) sont un complément alimentaire formulé pour stimuler les défenses immunitaires et soutenir la fonction hépatique. Conditionné en flacon de 160 gélules, il aide à protéger le foie, favorise la détoxification naturelle de l'organisme et améliore la vitalité générale.",
+                ingredients: "Extraits de plantes médicinales et nutriments essentiels (enveloppe de la gélule). Vérifier la liste complète des ingrédients et les allergènes sur le flacon.",
+                usage: "Complément alimentaire à prendre par voie orale avec un grand verre d'eau selon la posologie indiquée sur le flacon. Ne pas dépasser la dose journalière recommandée et consulter un professionnel de santé en cas de grossesse, d'allaitement ou de traitement médical.",
+                image: "IMGSANTEBN/imgPP5.jpeg"
+            },
+            {
+                id: 6,
+                name: "Longrich Mengqian Capsule",
+                category: "Compléments & Vitalité",
+                price: 25000,
+                badge: "Mengqian",
+                volume: "60 capsules molles (softgels)",
+                shortDesc: "Complément alimentaire antioxydant Longrich formulé pour atténuer les taches pigmentaires (chloasma) et raviver l'éclat de la peau.",
+                fullDesc: "Les capsules molles Longrich Mengqian (Anti-oxidant and Relieve Chloasma Symptoms) sont un complément alimentaire beauté et bien-être conçu pour protéger les cellules contre le stress oxydatif, réguler l'équilibre interne et atténuer les symptômes du chloasma (taches brunes / mélasma). Conditionné en flacon de 60 softgels, il favorise un teint plus uniforme, lumineux et éclatant de l'intérieur.",
+                ingredients: "Complexe d'antioxydants naturels, vitamines et extraits végétaux (enveloppe de capsule molle). Vérifier la liste complète des ingrédients et les allergènes sur le flacon.",
+                usage: "Complément alimentaire à prendre par voie orale avec un grand verre d'eau selon la posologie indiquée sur le flacon. Ne pas dépasser la dose journalière recommandée et consulter un professionnel de santé en cas de grossesse, d'allaitement ou de traitement médical.",
+                image: "IMGSANTEBN/imgPP6.jpeg"
+            },
+            {
+                id: 7,
+                name: "Longrich NutriVRich Brown Tea (Thé Brun)",
+                category: "Compléments & Vitalité",
+                price: 7000,
+                badge: "Brown Tea",
+                volume: "45 g (3 g x 15 sachets)",
+                shortDesc: "Thé brun Longrich NutriVRich à base de plantes naturelles pour favoriser la digestion, l'équilibre lipidique et la circulation.",
+                fullDesc: "Le Longrich NutriVRich Brown Tea (Thé Brun) est une infusion bien-être élaborée à partir d'un mélange pur d'herbes naturelles, sans additifs chimiques. Conditionné en boîte de 15 sachets individuels de 3 g, il aide à réguler le cholestérol et la glycémie, soutient le métabolisme des graisses et favorise une bonne circulation sanguine.",
+                ingredients: "Mélange pur d'herbes naturelles (100 % naturel, sans additifs chimiques). Vérifier la liste complète des ingrédients sur l'emballage.",
+                usage: "Placer un sachet dans une tasse d'eau chaude, laisser infuser 3 à 5 minutes puis déguster. À consommer quotidiennement selon les indications figurant sur la boîte.",
+                image: "IMGSANTEBN/imgPP7.jpeg"
+            },
+            {
+                id: 8,
+                name: "Longrich Calcium/Iron/Zinc Chewable Tablets (Milk Flavour)",
+                category: "Compléments & Vitalité",
+                price: 13000,
+                badge: "Calcium Fer Zinc",
+                volume: "100 g (1000 mg x 100 comprimés)",
+                shortDesc: "Comprimés à croquer saveur lait associant calcium, fer et zinc pour soutenir la solidité osseuse, l'énergie et la croissance.",
+                fullDesc: "Les comprimés à croquer Longrich Calcium/Iron/Zinc (saveur lait) sont un complément alimentaire complet formulé pour apporter trois minéraux essentiels à l'organisme. Conditionné en flacon de 100 comprimés de 1000 mg, il contribue au maintien d'une ossature et d'une dentition solides, soutient la vitalité physique et mentale, et renforce les défenses immunitaires des adultes comme des enfants.",
+                ingredients: "Calcium, fer, zinc, arôme naturel de lait et excipients de compression. Vérifier la liste complète des ingrédients et les allergènes (lait) sur le flacon.",
+                usage: "Croquer 1 à 2 comprimés par jour selon les recommandations figurant sur le flacon. Ne pas dépasser la dose journalière recommandée et consulter un professionnel de santé en cas de besoin.",
+                image: "IMGSANTEBN/imgPP8.jpeg"
+            },
+            {
+                id: 9,
+                name: "Longrich Cordyceps Militaris Coffee",
+                category: "Compléments & Vitalité",
+                price: 6500,
+                badge: "Cordyceps Coffee",
+                volume: "180 g (18 g x 10 sticks)",
+                shortDesc: "Café instantané enrichi au Cordyceps Militaris pour stimuler l'énergie, la concentration et la vitalité au quotidien.",
+                fullDesc: "Le Longrich Cordyceps Militaris Coffee associe le plaisir d'un café instantané aromatique aux vertus revitalisantes du Cordyceps Militaris. Conditionné en boîte de 10 sticks pratiques de 18 g, il aide à réduire la fatigue, soutient l'endurance physique et mentale et renforce les défenses naturelles de l'organisme dès le matin.",
+                ingredients: "Café instantané, extrait/poudre de Cordyceps militaris, crème végétale et sucre. Vérifier la liste complète des ingrédients et les allergènes sur la boîte.",
+                usage: "Verser le contenu d'un stick (18 g) dans une tasse, ajouter environ 150 ml d'eau chaude, bien mélanger et déguster. À consommer de préférence le matin ou en journée.",
+                image: "IMGSANTEBN/imgPP9.jpeg"
+            },
+            {
+                id: 10,
+                name: "Longrich Mouth Freshener (Spray Buccal Rafraîchissant)",
+                category: "Hygiène & Bien-Être",
+                price: 4000,
+                badge: "Mouth Freshener",
+                volume: "15 ml",
+                shortDesc: "Spray buccal rafraîchissant Longrich à la menthe qui neutralise instantanément la mauvaise haleine et assainit la bouche.",
+                fullDesc: "Le Longrich Mouth Freshener (Keep Your Mouth Fresh and Healthy) est un spray buccal compact et pratique conçu pour procurer une haleine fraîche instantanée et durable. Enrichi en extraits de menthe et d'agents purifiants, il élimine efficacement les odeurs buccales après les repas ou le café tout en maintenant une sensation de propreté et de fraîcheur à tout moment de la journée.",
+                ingredients: "Extraits de menthe poivrée, extraits de thé blanc, agents rafraîchissants et purifiants. Vérifier la liste complète des ingrédients sur le flacon.",
+                usage: "Effectuer 1 à 2 pulvérisations directement dans la bouche dès que le besoin de fraîcheur se fait sentir (après les repas, avant un rendez-vous, etc.). Éviter le contact avec les yeux.",
+                image: "IMGSANTEBN/imgPP10.jpeg"
+            },
+            {
+                id: 11,
+                name: "Longrich Superbklean Magnetic Energy Panty Liners (Carton)",
+                category: "Hygiène & Bien-Être",
+                price: 60000,
+                badge: "Superbklean",
+                volume: "1 carton (protège-slips quotidiens)",
+                shortDesc: "Carton de protège-slips magnétiques et anioniques Longrich Superbklean pour une hygiène intime fraîche, respirante et protectrice.",
+                fullDesc: "Le carton Longrich Superbklean Magnetic Energy Panty Liners (version Upgrade 2024) regroupe plusieurs paquets de protège-slips quotidiens ultra-fins, doux et respirants. Dotés d'une bande magnétique, d'anions et d'infrarouges lointains, ils aident à prévenir les odeurs, limitent la prolifération bactérienne et procurent une sensation de fraîcheur et de confort au quotidien.",
+                ingredients: "Voile supérieur en coton doux non tissé, bande fonctionnelle magnétique/anionique/infrarouge lointain et film inférieur respirant. Vérifier les spécifications exactes sur le carton.",
+                usage: "Usage externe quotidien. Retirer la bande adhésive et fixer le protège-slip sur le sous-vêtement. Changer régulièrement toutes les 3 à 4 heures pour maintenir une hygiène optimale.",
+                image: "IMGSANTEBN/imgPP11.jpeg"
+            },
+            {
+                id: 12,
+                name: "Longrich Anti-Mosquito Spray (Flower & Fruit Scent)",
+                category: "Hygiène & Bien-Être",
+                price: 4000,
+                badge: "Anti-Mosquito",
+                volume: "195 ml",
+                shortDesc: "Spray répulsif anti-moustiques parfumé aux fleurs et aux fruits offrant jusqu'à 8 heures de protection efficace.",
+                fullDesc: "Le spray répulsif Longrich Anti-Mosquito (195 ml) assure une protection efficace contre les piqûres de moustiques pendant jusqu'à 8 heures grâce à sa formule dosée à 5 % de DEET. Agréablement parfumé aux notes florales et fruitées (Flower & Fruit Scent), il s'applique facilement sur la peau sans sensation collante et convient à toute la famille pour les activités en intérieur comme en extérieur.",
+                ingredients: "DEET (5 %), essences florales et fruitées et excipients cosmétiques. Vérifier la liste complète des ingrédients et les précautions d'emploi sur le flacon.",
+                usage: "Usage externe uniquement. Vaporiser uniformément sur les zones exposées de la peau à environ 15 cm. Pour le visage, vaporiser d'abord dans les mains puis appliquer en évitant les yeux et la bouche. Renouveler toutes les 8 heures si nécessaire.",
+                image: "IMGSANTEBN/imgPP12.jpeg"
+            },
+            {
+                id: 13,
+                name: "Longrich Vitamin Drink (Cordyceps Militaris & Black Ginger)",
+                category: "Compléments & Vitalité",
+                price: 3000,
+                badge: "Vitamin Drink",
+                volume: "1 canette (250 ml)",
+                shortDesc: "Boisson énergisante et vitaminée au Cordyceps Militaris et au gingembre noir pour stimuler la vitalité et l'endurance.",
+                fullDesc: "La boisson Longrich Vitamin Drink associe les bienfaits revitalisants du Cordyceps Militaris et du gingembre noir (Black Ginger) à un complexe de vitamines essentielles. Rafraîchissante et tonifiante, elle aide à combattre la fatigue physique et mentale, soutient l'endurance lors d'activités sportives ou de journées intenses et favorise une récupération rapide.",
+                ingredients: "Eau gazéifiée, extrait de Cordyceps militaris, extrait de gingembre noir (Kaempferia parviflora), vitamines (B3, B5, B6, B12, C), sucre et arômes naturels. Vérifier la liste complète des ingrédients sur la canette.",
+                usage: "Prêt à boire. À consommer bien frais à tout moment de la journée pour un regain d'énergie. Déconseillé aux enfants, aux femmes enceintes ou allaitantes.",
+                image: "IMGSANTEBN/imgPP13.jpeg"
+            },
+            {
+                id: 14,
+                name: "Longrich Anticavity Toothpaste for Kids (Strawberry)",
+                category: "Hygiène & Bien-Être",
+                price: 2500,
+                badge: "Dentifrice Enfant",
+                volume: "1 tube (enfants de 3 à 12 ans)",
+                shortDesc: "Dentifrice anti-caries Longrich pour enfants de 3 à 12 ans saveur fraise, formulé avec des ingrédients de qualité alimentaire pour protéger les dents.",
+                fullDesc: "Le dentifrice Longrich Anticavity Toothpaste for Kids (saveur fraise) est spécialement conçu pour les enfants âgés de 3 à 12 ans. Formulé avec des ingrédients de qualité alimentaire (food-grade) doux et sûrs, il aide à protéger l'émail, prévenir les caries et rendre le brossage quotidien agréable grâce à son goût fruité de fraise.",
+                ingredients: "Ingrédients de qualité alimentaire (food-grade), agents nettoyants doux, agents protecteurs anti-caries et arôme fraise. Vérifier la liste complète des ingrédients sur le tube ou l'étui.",
+                usage: "Appliquer une petite noisette de dentifrice sur une brosse à dents souple adaptée aux enfants. Brosser doucement les dents pendant environ 2 minutes, au moins deux fois par jour, puis rincer soigneusement. À utiliser sous la surveillance d'un adulte.",
+                image: "IMGSANTEBN/imgPP14.jpeg"
+            },
+            {
+                id: 15,
+                name: "Longrich Herbal Moisturizing Body Wash",
+                category: "Hygiène & Bien-Être",
+                price: 8000,
+                badge: "Body Wash",
+                volume: "300 ml / 10.5 FL.OZ",
+                shortDesc: "Gel douche hydratant aux extraits de plantes Longrich qui nettoie, rafraîchit, adoucit et lisse la peau.",
+                fullDesc: "Le Longrich Herbal Moisturizing Body Wash (300 ml) est un gel douche sans savon formulé avec des extraits de plantes, de l'essence d'aloès, du thé vert, de la réglisse, du menthol et des vitamines. Il nettoie en douceur tout en maintenant l'hydratation et la souplesse de la peau, laissant une sensation de fraîcheur et un parfum botanique agréable adapté à tous les types de peau.",
+                ingredients: "Extraits de thé vert, essence d'aloès, extrait de réglisse, menthol, vitamines et agents lavants doux sans savon. Vérifier la liste complète des ingrédients sur le flacon.",
+                usage: "Appliquer une quantité suffisante sur une peau mouillée ou une fleur de douche, faire mousser en massant délicatement le corps, puis rincer abondamment à l'eau claire. À utiliser quotidiennement.",
+                image: "IMGSANTEBN/imgPP15.jpeg"
+            },
+
+            {
+                id: 16,
+                name: "Longrich NutriVRich Pink Tea (Thé Rose)",
+                category: "Compléments & Vitalité",
+                price: 7000,
+                badge: "Pink Tea",
+                volume: "45 g (3 g x 15 sachets)",
+                shortDesc: "Infusion bien-être Longrich NutriVRich au thé vert, feuille de lotus et plantes pour soutenir la digestion, l'équilibre et la légèreté.",
+                fullDesc: "Le Longrich NutriVRich Pink Tea (Thé Rose) est une infusion à base de plantes formulée pour accompagner la digestion, favoriser le drainage et l'équilibre naturel de l'organisme ainsi que la gestion du poids dans le cadre d'une alimentation équilibrée. Conditionné en boîte de 15 sachets individuels de 3 g, il allie fraîcheur et douceur au quotidien.",
+                ingredients: "Thé vert, feuille de lotus, Poria cocos, graines de casse (Semen cassiae) et chrysanthème. Vérifier la liste complète des ingrédients sur la boîte.",
+                usage: "Placer un sachet dans une tasse, verser de l'eau chaude (non bouillante), laisser infuser 3 à 5 minutes puis consommer. À intégrer dans une routine quotidienne équilibrée ; limiter en fin de soirée si sensible à la caféine.",
+                image: "IMGSANTEBN/imgPP16.jpeg"
+            },
+            {
+                id: 17,
+                name: "Longrich Baohetang Cordyceps Militaris Capsules",
+                category: "Compléments & Vitalité",
+                price: 77000,
+                badge: "Cordyceps Militaris",
+                volume: "30 g (0,5 g x 60 gélules)",
+                shortDesc: "Complément alimentaire Longrich Baohetang au Cordyceps Militaris pour renforcer le système immunitaire, l'énergie et la vitalité.",
+                fullDesc: "Les gélules Longrich Baohetang Cordyceps Militaris (Boost Immune System) sont un complément alimentaire formulé à partir de Cordyceps militaris, reconnu pour ses composés bioactifs naturels et son action antioxydante. Conditionné en flacon de 60 gélules de 0,5 g, il soutient les défenses immunitaires, aide à réduire la fatigue et accompagne la vitalité générale au quotidien.",
+                ingredients: "Extrait/poudre de Cordyceps militaris et enveloppe de gélule. Vérifier la liste complète des ingrédients et les allergènes sur le flacon ou l'étui.",
+                usage: "Complément alimentaire réservé à l'adulte, à prendre par voie orale avec un grand verre d'eau selon la posologie indiquée sur l'emballage. Ne pas dépasser la dose journalière recommandée et demander l'avis d'un professionnel de santé en cas de grossesse, d'allaitement ou de traitement médical.",
+                image: "IMGSANTEBN/imgPP17.jpeg"
+            },
+            {
+                id: 18,
+                name: "Longrich Evenly Cleaning & Shielding Toothbrush N105",
+                category: "Hygiène & Bien-Être",
+                price: 1500,
+                badge: "Brosse N105",
+                volume: "1 brosse à dents sous blister (modèle N105)",
+                shortDesc: "Brosse à dents adulte Longrich N105 à poils souples et tête compacte pour un nettoyage uniforme et doux des dents et gencives.",
+                fullDesc: "La brosse à dents Longrich modèle N105 (Evenly Cleaning & Shielding Toothbrush) est conçue pour assurer un nettoyage efficace et homogène tout en respectant l'émail et les gencives. Dotée de poils souples et fins capables d'atteindre les espaces interdentaires et les molaires du fond, ainsi que d'un manche ergonomique antidérapant, elle convient à l'hygiène bucco-dentaire quotidienne.",
+                ingredients: "Manche en plastique ergonomique avec insert antidérapant et brins/poils souples. Vérifier les indications de fabrication sur le blister.",
+                usage: "Appliquer une noisette de dentifrice sur les poils humides, brosser les faces extérieures, intérieures et de mastication en mouvements doux pendant 2 minutes, rincer soigneusement et laisser sécher à la verticale. Remplacer tous les 2 à 3 mois.",
+                image: "IMGSANTEBN/imgPP19.jpeg"
+            },
+            {
+                id: 19,
+                name: "Longrich Classy Style Alkaline Energy Cup (Gobelet Alcalin)",
+                category: "Hygiène & Bien-Être",
+                price: 58000,
+                badge: "Gobelet Alcalin",
+                volume: "400 ml (Acier inoxydable)",
+                shortDesc: "Gobelet isotherme filtrant Longrich Classy Style qui transforme l'eau potable en eau alcaline, antioxydante et micro-structurée.",
+                fullDesc: "Le Longrich Classy Style Alkaline Energy Cup est un gobelet filtrant en acier inoxydable de qualité alimentaire (400 ml) équipé d'un double système de cartouches minérales (tourmaline, anions et infrarouges lointains). Il permet d'équilibrer le pH de l'eau en la rendant légèrement alcaline, d'éliminer le chlore et les impuretés tout en enrichissant l'eau en oligo-éléments (zinc, oxygène) pour favoriser une hydratation optimale et soutenir l'équilibre acido-basique de l'organisme.",
+                ingredients: "Acier inoxydable alimentaire (grade 304) et cartouches filtrantes minérales (poudre de tourmaline, billes céramiques génératrices d'anions et d'infrarouges lointains). Vérifier la notice d'entretien dans le coffret.",
+                usage: "Rincer le gobelet à l'eau claire avant la première utilisation. Remplir uniquement avec de l'eau potable (froide ou tiède, éviter l'eau bouillante ainsi que le thé, le café ou les jus), agiter légèrement et laisser agir quelques minutes avant de boire. Nettoyer régulièrement le filtre selon les instructions.",
+                image: "IMGSANTEBN/imgPP58000F.jpeg"
+            },
+            {
+                id: 20,
+                name: "Longrich Superbklean Magnetic Sanitary Napkin (Coffret / Pack)",
+                category: "Hygiène & Bien-Être",
+                price: 60000,
+                badge: "Superbklean",
+                volume: "Coffret complet (jour, nuit et protège-slips)",
+                shortDesc: "Coffret de serviettes hygiéniques magnétiques et anioniques Longrich Superbklean à haute absorption pour un confort et une fraîcheur optimale.",
+                fullDesc: "Le coffret Longrich Superbklean Magnetic Sanitary Napkin (Care, Fresh and Breezy) réunit des serviettes hygiéniques ultra-absorbantes et respirantes adaptées aux différents moments du cycle (flux léger, jour et nuit). Dotées d'une bande magnétique, d'anions et d'infrarouges lointains, elles aident à neutraliser les odeurs, réduire les désagréments menstruels et maintenir une sensation de propreté et de douceur tout au long de la journée.",
+                ingredients: "Voile supérieur en coton doux non tissé, bande fonctionnelle magnétique/anionique/infrarouge lointain, cœur super-absorbant sans chlore ni agents fluorescents, et film inférieur micro-perforé respirant. Vérifier la composition exacte sur l'emballage.",
+                usage: "Usage externe uniquement. Retirer le film protecteur et fixer la serviette au centre du sous-vêtement grâce aux ailettes adhésives. Changer régulièrement toutes les 3 à 4 heures selon le flux pour une hygiène optimale.",
+                image: "IMGSANTEBN/imgPP6000F.jpeg"
+            },
+            {
+                id: 21,
+                name: "Longrich Shenxing Sea Buckthorn Berry Oil Softgels",
+                category: "Compléments & Vitalité",
+                price: 33000,
+                badge: "Sea Buckthorn",
+                volume: "60 g (500 mg x 120 capsules molles)",
+                shortDesc: "Complément alimentaire à base d'huile de baies d'argousier riche en oméga 3, 6, 7 et 9 pour protéger le foie, l'estomac, le cœur et la peau.",
+                fullDesc: "Les capsules molles Longrich Shenxing Sea Buckthorn Berry Oil Softgels sont élaborées à partir d'huile pure extraite des baies d'argousier, naturellement concentrée en acides gras essentiels (oméga 3, 6, 7 et 9), en vitamines antioxydantes (A, C, E) et en flavonoïdes. Conditionné en flacon de 120 softgels de 500 mg, ce complément soutient la régénération des muqueuses digestives et gastriques, protège le foie et le système cardiovasculaire, renforce l'immunité et contribue à la santé de la peau.",
+                ingredients: "Huile de baies d'argousier (Hippophae rhamnoides), gélatine, glycérine et eau purifiée. Vérifier la liste complète des ingrédients et les allergènes sur le flacon.",
+                usage: "Complément alimentaire à prendre par voie orale avec un grand verre d'eau tiède selon la posologie indiquée sur le flacon (généralement 2 à 3 capsules, 2 fois par jour après les repas). Ne pas dépasser la dose journalière recommandée et consulter un professionnel de santé en cas de grossesse, d'allaitement ou de traitement médical.",
+                image: "IMGSANTEBN/imgPP33000F.jpeg"
+            },
+            {
+                id: 22,
+                name: "Longrich Brightening Hand Cream (Soft & Smooth)",
+                category: "Soins du Corps",
+                price: 4500,
+                badge: "Hand Cream",
+                volume: "100 g",
+                shortDesc: "Crème pour les mains Longrich enrichie en essence multivitaminée qui hydrate, adoucit, lisse et illumine la peau.",
+                fullDesc: "La crème pour les mains Longrich Brightening Hand Cream (Soft & Smooth) est formulée à base d'essence multivitaminée pour nourrir intensément et protéger la peau sèche ou abîmée des mains. Sa texture légère pénètre rapidement sans laisser de film gras, aidant à adoucir l'épiderme, uniformiser le teint des mains et maintenir leur souplesse tout au long de la journée.",
+                ingredients: "Essence multivitaminée (vitamines A, C, E), agents hydratants et émollients, glycérine et parfum léger. Vérifier la liste complète des ingrédients sur le tube.",
+                usage: "Appliquer une noisette de crème sur des mains propres et sèches, puis masser délicatement jusqu'à absorption complète, en insistant sur les zones sèches et les cuticules. Renouveler l'application après chaque lavage des mains ou dès que le besoin se fait sentir.",
+                image: "IMGSANTEBN/imgPP4500F.jpeg"
+            },
+            {
+                id: 23,
+                name: "Longrich NutriVRich Green Tea (Thé Vert)",
+                category: "Compléments & Vitalité",
+                price: 7000,
+                badge: "Green Tea",
+                volume: "45 g (3 g x 15 sachets)",
+                shortDesc: "Infusion bien-être Longrich NutriVRich au thé vert riche en antioxydants pour purifier l'organisme, stimuler le métabolisme et favoriser la vitalité.",
+                fullDesc: "Le Longrich NutriVRich Green Tea (Thé Vert) est une infusion de thé vert sélectionné et de plantes reconnues pour leur richesse en polyphénols et antioxydants naturels. Conditionné en boîte de 15 sachets individuels de 3 g, il aide à protéger les cellules contre le stress oxydatif, favorise le drainage et la digestion, et accompagne l'équilibre général et la vitalité au quotidien.",
+                ingredients: "Feuilles de thé vert (Camellia sinensis) et extraits de plantes. Vérifier la liste complète des ingrédients sur la boîte.",
+                usage: "Placer un sachet dans une tasse, verser de l'eau chaude (non bouillante, environ 80 °C), laisser infuser 3 à 5 minutes puis déguster. À consommer de préférence en journée ; éviter en fin de soirée en cas de sensibilité à la caféine.",
+                image: "IMGSANTEBN/imgPP7000F.jpeg"
+            },
+             {
+                id: 24,
+                name: "Longrich Prebiotic Soy Bean Powder",
+                category: "Compléments & Vitalité",
+                price: 12000,
+                badge: "Prebiotic Soy",
+                volume: "10 sticks",
+                shortDesc: "Boisson nutritionnelle en poudre à base de soja sans OGM et de prébiotiques pour la digestion et la vitalité.",
+                fullDesc: "Le Longrich Prebiotic Soy Bean Powder est une préparation nutritionnelle instantanée élaborée à partir de graines de soja garanties sans OGM (GMO Free) et enrichie en prébiotiques. Conditionnée en boîte de 10 sticks pratiques, elle favorise l'équilibre de la flore intestinale, facilite la digestion et apporte un soutien énergétique sain au quotidien.",
+                ingredients: "Poudre de soja sans OGM (GMO Free), fibres prébiotiques et nutriments essentiels. Vérifier la liste complète des ingrédients et les allergènes (soja) sur l'emballage.",
+                usage: "Verser le contenu d'un stick dans une tasse d'eau tiède ou chaude, bien mélanger et consommer au petit-déjeuner ou en collation selon les indications figurant sur la boîte.",
+                image: "IMGSANTEBN/imgPP12000F.jpeg"
+            }
+        ];
+
+        let activeFilter = "all";
+        let cart = JSON.parse(localStorage.getItem("bsbe_cart") || "[]");
+
+        function formatPrice(amount) {
+            return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " FCFA";
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 2600);
+        }
+
+        // Rendu de la galerie
+        function renderGallery() {
+            const grid = document.getElementById("gallery-grid");
+            const filtered = activeFilter === "all"
+                ? collectionItems
+                : collectionItems.filter(item => item.category === activeFilter);
+
+            grid.innerHTML = filtered.map((product, index) => {
+                const delayClass = `delay-${((index % 3) + 1) * 100}`;
+                const featuredClass = (product.featured && activeFilter === "all") ? "featured" : "";
+
+                return `
+                    <article class="gallery-card ${featuredClass} reveal reveal-up ${delayClass}">
+                        <div class="gallery-media" onclick="openGalleryModal(${product.id})">
+                            <span class="gallery-badge">${product.badge}</span>
+                            <img
+                                src="${product.image}"
+                                onerror="this.src='https://placehold.co/800x600/F3EFEA/2C4C3B?text=${encodeURIComponent(product.name)}'"
+                                alt="${product.name}"
+                                loading="lazy"
+                            >
+                            <div class="gallery-overlay">
+                                <span class="gallery-zoom-btn">
+                                    <i class="ph ph-magnifying-glass-plus"></i>
+                                    <span>Aperçu détaillé</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="gallery-body">
+                            <div>
+                                <div class="gallery-cat">${product.category}</div>
+                                <h3 class="gallery-title" onclick="openGalleryModal(${product.id})">${product.name}</h3>
+                                <p class="gallery-desc">${product.shortDesc}</p>
+                            </div>
+
+                            <div class="gallery-footer">
+                                <div class="gallery-price-row">
+                                    <span class="gallery-price">${formatPrice(product.price)}</span>
+                                    <span class="gallery-volume">${product.volume}</span>
+                                </div>
+
+                                <div class="gallery-actions">
+                                    <button type="button" class="btn-add-cart" onclick="addToCart(${product.id})">
+                                        <i class="ph ph-shopping-bag"></i>
+                                        <span>Ajouter au panier</span>
+                                    </button>
+                                    <button type="button" class="btn-wa-direct" onclick="orderSingleProductWhatsApp(${product.id})">
+                                        <i class="ph-fill ph-whatsapp-logo"></i>
+                                        <span>Commander sur WhatsApp</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            observeReveals();
+        }
+
+        // Gestion des filtres
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                activeFilter = btn.dataset.filter;
+                renderGallery();
+            });
+        });
+
+        // Modale Aperçu détaillé
+        function openGalleryModal(id) {
+            const product = collectionItems.find(p => p.id === id);
+            if (!product) return;
+
+            const modal = document.getElementById("gallery-modal");
+            const content = document.getElementById("modal-content");
+
+            content.innerHTML = `
+                <div class="modal-image-wrap">
+                    <img src="${product.image}" alt="${product.name}">
+                </div>
+                <div class="modal-info">
+                    <div>
+                        <div class="gallery-cat">${product.category} • ${product.badge}</div>
+                        <h3 id="modal-title" style="font-family: var(--font-serif); font-size: 1.9rem; color: var(--color-sage); line-height: 1.18; margin: 0.35rem 0 0.75rem;">
+                            ${product.name}
+                        </h3>
+                        <p style="font-size: 0.92rem; color: var(--color-text-muted); line-height: 1.65; margin-bottom: 1rem;">
+                            ${product.shortDesc}
+                        </p>
+                        <div style="display: flex; align-items: baseline; justify-content: space-between; padding-top: 0.85rem; border-top: 1px solid var(--color-border);">
+                            <span class="gallery-price">${formatPrice(product.price)}</span>
+                            <span class="gallery-volume">${product.volume}</span>
+                        </div>
+                    </div>
+
+                    <div class="gallery-actions">
+                        <button type="button" class="btn-add-cart" onclick="addToCart(${product.id}); closeGalleryModal();">
+                            <i class="ph ph-shopping-bag"></i>
+                            <span>Ajouter au panier</span>
+                        </button>
+                        <button type="button" class="btn-wa-direct" onclick="orderSingleProductWhatsApp(${product.id})">
+                            <i class="ph-fill ph-whatsapp-logo"></i>
+                            <span>Commander sur WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.add("open");
+            modal.setAttribute("aria-hidden", "false");
+        }
+
+        function closeGalleryModal() {
+            const modal = document.getElementById("gallery-modal");
+            modal.classList.remove("open");
+            modal.setAttribute("aria-hidden", "true");
+        }
+
+        document.getElementById("gallery-modal").addEventListener("click", (e) => {
+            if (e.target.id === "gallery-modal") closeGalleryModal();
+        });
+
+        // Commande directe WhatsApp
+        function orderSingleProductWhatsApp(id) {
+            const product = collectionItems.find(p => p.id === id);
+            if (!product) return;
+
+            const message = `Bonjour Boutique Santé et Bien Être, je souhaite commander depuis la Nouvelle Collection :\n- ${product.name} (${formatPrice(product.price)})`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank", "noopener");
+        }
+
+        // Gestion du panier
+        function saveCart() {
+            localStorage.setItem("bsbe_cart", JSON.stringify(cart));
+            renderCart();
+        }
+
+        function addToCart(id) {
+            const product = collectionItems.find(p => p.id === id);
+            if (!product) return;
+
+            const existing = cart.find(item => item.name === product.name);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    qty: 1
+                });
+            }
+            saveCart();
+            showToast(`"${product.name}" ajouté au panier`);
+        }
+
+        function updateQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            saveCart();
+        }
+
+        function renderCart() {
+            const badge = document.getElementById("cart-badge");
+            const list = document.getElementById("cart-items-list");
+            const totalEl = document.getElementById("cart-total");
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalQty;
+            totalEl.textContent = formatPrice(totalPrice);
+
+            if (cart.length === 0) {
+                list.innerHTML = `<p style="text-align:center; color: var(--color-text-muted); margin-top: 2rem;">Votre panier est vide.</p>`;
+                return;
+            }
+
+            list.innerHTML = cart.map((item, idx) => `
+                <div class="cart-item">
+                    <img src="${item.image}" alt="${item.name}">
+                    <div class="cart-item-info">
+                        <div class="cart-item-name">${item.name}</div>
+                        <div class="cart-item-price">${formatPrice(item.price)}</div>
+                        <div class="cart-qty-controls">
+                            <button type="button" class="qty-btn" onclick="updateQty(${idx}, -1)">-</button>
+                            <span style="font-size: 0.85rem; font-weight: 600;">${item.qty}</span>
+                            <button type="button" class="qty-btn" onclick="updateQty(${idx}, 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function toggleCart() {
+            document.getElementById("cart-drawer").classList.toggle("open");
+            document.getElementById("cart-backdrop").classList.toggle("open");
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                showToast("Votre panier est vide");
+                return;
+            }
+            const lines = cart.map(item => `- ${item.qty}x ${item.name} (${formatPrice(item.price * item.qty)})`);
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const msg = `Bonjour Boutique Santé et Bien Être, voici ma commande :\n${lines.join("\n")}\n\nTotal : ${formatPrice(total)}`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+        }
+
+        // Menu Mobile & Navbar Scroll
+        const mobileBtn = document.getElementById("mobile-menu-btn");
+        const mobileNav = document.getElementById("mobile-nav");
+        mobileBtn.addEventListener("click", () => {
+            const expanded = mobileBtn.getAttribute("aria-expanded") === "true";
+            mobileBtn.setAttribute("aria-expanded", String(!expanded));
+            mobileNav.hidden = expanded;
+        });
+
+        window.addEventListener("scroll", () => {
+            document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 20);
+        });
+
+        // Animations au défilement
+        function observeReveals() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll(".reveal:not(.is-visible)").forEach(el => observer.observe(el));
+        }
+
+        // Initialisation
+        renderGallery();
+        renderCart();
+        observeReveals();
+    </script>
+</body>
+
+</html>
